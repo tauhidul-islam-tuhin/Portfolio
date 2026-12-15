@@ -34,13 +34,37 @@ export default function Contact() {
     },
   });
 
-  function onSubmit(data: FormValues) {
-    console.log(data);
-    toast({
-      title: "Message Sent Successfully",
-      description: "We'll get back to you within 24 hours.",
-    });
-    form.reset();
+  const [isSending, setIsSending] = React.useState(false);
+
+  async function onSubmit(data: FormValues) {
+    setIsSending(true);
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data),
+      });
+      const result = await response.json().catch(() => null);
+      if (!response.ok) {
+        throw new Error(result?.error || "Something went wrong.");
+      }
+      toast({
+        title: "Message Sent Successfully",
+        description: "Thank you! I'll get back to you within 24 hours.",
+      });
+      form.reset();
+    } catch (error) {
+      toast({
+        title: "Message Not Sent",
+        description:
+          error instanceof Error
+            ? error.message
+            : "Please email me directly at tauhidadexpert@gmail.com.",
+        variant: "destructive",
+      });
+    } finally {
+      setIsSending(false);
+    }
   }
 
   return (
@@ -74,7 +98,7 @@ export default function Contact() {
                 </div>
                 <div>
                   <p className="text-sm text-muted-foreground font-medium">Email Directly</p>
-                  <a href="mailto:contact@example.com" className="text-white font-semibold hover:text-primary transition-colors">hello@solutionoftechnology.com</a>
+                  <a href="mailto:tauhidadexpert@gmail.com" className="text-white font-semibold hover:text-primary transition-colors">tauhidadexpert@gmail.com</a>
                 </div>
               </div>
               
@@ -170,8 +194,8 @@ export default function Contact() {
                   )}
                 />
 
-                <Button type="submit" size="lg" className="w-full h-14 text-base bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-white border-0 shadow-[0_0_20px_rgba(217,119,6,0.2)]">
-                  Start Growing Your Business Today
+                <Button type="submit" size="lg" disabled={isSending} className="w-full h-14 text-base bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-white border-0 shadow-[0_0_20px_rgba(217,119,6,0.2)] disabled:opacity-70">
+                  {isSending ? "Sending your message..." : "Start Growing Your Business Today"}
                   <ArrowRight className="ml-2 h-5 w-5" />
                 </Button>
               </form>
