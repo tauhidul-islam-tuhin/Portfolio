@@ -1,9 +1,29 @@
 'use client';
 import React from "react";
-import { motion } from "framer-motion";
+import { motion, useInView, animate } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, BarChart3, TrendingUp, Users, Target } from "lucide-react";
 const heroBg = "/images/hero-bg-marketing.jpg";
+
+
+function AnimatedValue({ value }: { value: string }) {
+  const ref = React.useRef<HTMLSpanElement>(null);
+  const inView = useInView(ref, { once: true, margin: "-40px" });
+  const numeric = parseInt(value.replace(/[^0-9]/g, ""), 10) || 0;
+  const suffix = value.replace(/[0-9,]/g, "");
+  React.useEffect(() => {
+    if (!inView || !ref.current) return;
+    const controls = animate(0, numeric, {
+      duration: 1.8,
+      ease: [0.16, 1, 0.3, 1],
+      onUpdate: (v) => {
+        if (ref.current) ref.current.textContent = Math.round(v).toLocaleString() + suffix;
+      },
+    });
+    return () => controls.stop();
+  }, [inView, numeric, suffix]);
+  return <span ref={ref}>0{suffix}</span>;
+}
 
 export default function Hero() {
   const stats = [
@@ -24,6 +44,8 @@ export default function Hero() {
         />
         <div className="absolute inset-0 bg-gradient-to-b from-background/90 via-background/80 to-background"></div>
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(26,115,232,0.15)_0%,transparent_60%)]"></div>
+        <div className="animate-drift absolute -top-24 left-[8%] h-72 w-72 rounded-full bg-primary/20 blur-3xl"></div>
+        <div className="animate-drift absolute bottom-0 right-[5%] h-80 w-80 rounded-full bg-amber-500/15 blur-3xl" style={{ animationDelay: "-7s" }}></div>
       </div>
 
       <div className="container relative z-10 mx-auto px-4 sm:px-6 lg:px-8">
@@ -50,7 +72,7 @@ export default function Hero() {
               transition={{ duration: 0.5, delay: 0.1 }}
               className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white tracking-tight mb-6 leading-tight"
             >
-              Scaling Businesses with <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-blue-400">AI-Driven Marketing</span> & Automation
+              Scaling Businesses with <span className="text-gradient-animated text-transparent bg-clip-text bg-gradient-to-r from-primary via-blue-400 to-amber-400">AI-Driven Marketing</span> & Automation
             </motion.h1>
 
             <motion.p
@@ -88,15 +110,32 @@ export default function Hero() {
             transition={{ duration: 0.6, delay: 0.2 }}
             className="lg:col-span-5 flex justify-center lg:justify-end"
           >
-            <div className="relative w-full max-w-sm sm:max-w-md">
+            <div className="animate-float-slow relative w-full max-w-sm sm:max-w-md">
               <div className="absolute -inset-1 rounded-2xl bg-gradient-to-tr from-primary/40 via-blue-500/20 to-amber-500/30 blur-xl opacity-75"></div>
               <div className="relative rounded-2xl overflow-hidden border border-white/10 bg-card/60 backdrop-blur-sm shadow-2xl">
+
                 <img
                   src="/images/tuhin-portrait-office-dark.jpg"
                   alt="Md. Tauhidul Islam Tuhin"
                   className="w-full h-auto object-cover aspect-[4/5]"
                 />
               </div>
+              <motion.div
+                animate={{ y: [0, -10, 0] }}
+                transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+                className="absolute -left-4 sm:-left-10 top-8 rounded-xl border border-white/10 bg-card/90 backdrop-blur px-4 py-3 shadow-2xl"
+              >
+                <p className="text-xs uppercase tracking-wider text-muted-foreground">Google Ads ROAS</p>
+                <p className="text-xl font-bold text-emerald-400">4,513%</p>
+              </motion.div>
+              <motion.div
+                animate={{ y: [0, 10, 0] }}
+                transition={{ duration: 5, repeat: Infinity, ease: "easeInOut", delay: 1 }}
+                className="absolute -right-4 sm:-right-10 bottom-10 rounded-xl border border-white/10 bg-card/90 backdrop-blur px-4 py-3 shadow-2xl"
+              >
+                <p className="text-xs uppercase tracking-wider text-muted-foreground">Meta Purchases</p>
+                <p className="text-xl font-bold text-amber-400">2,414</p>
+              </motion.div>
             </div>
           </motion.div>
         </div>
@@ -112,7 +151,7 @@ export default function Hero() {
               <div className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-card border border-border/50 mb-3 text-primary">
                 <stat.icon className="w-5 h-5" />
               </div>
-              <h3 className="text-3xl font-bold text-white mb-1">{stat.value}</h3>
+              <h3 className="text-3xl font-bold text-white mb-1"><AnimatedValue value={stat.value} /></h3>
               <p className="text-sm text-muted-foreground font-medium uppercase tracking-wider">{stat.label}</p>
             </div>
           ))}

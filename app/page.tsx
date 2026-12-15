@@ -16,6 +16,22 @@ export default function Home() {
       <Navbar />
       <main>
         <Hero />
+        {/* Scrolling services marquee */}
+        <div className="relative overflow-hidden border-y border-border/50 bg-card/40 py-4 [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]">
+          <div className="animate-marquee flex w-max items-center gap-10 pr-10">
+            {[...Array(2)].map((_, dup) => (
+              <div key={dup} className="flex items-center gap-10">
+                {["Google Ads","Meta Ads","Server-Side Tracking","AI Automation","Full-Funnel Strategy","E-commerce Growth","Conversion Tracking","SEO & Organic Growth","Email Retention","Landing Pages"].map((item) => (
+                  <span key={item} className="flex items-center gap-10 whitespace-nowrap text-sm font-semibold uppercase tracking-[0.2em] text-muted-foreground">
+                    {item}
+                    <span className="h-1.5 w-1.5 rounded-full bg-amber-500" />
+                  </span>
+                ))}
+              </div>
+            ))}
+          </div>
+        </div>
+
         <About />
         <Services />
         <Results />
