@@ -39,14 +39,33 @@ export default function Contact() {
   async function onSubmit(data: FormValues) {
     setIsSending(true);
     try {
-      const response = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(data),
-      });
+      // Sent straight from the visitor's browser to the form-to-email
+      // service, which delivers it to Tuhin's inbox.
+      const response = await fetch(
+        "https://formsubmit.co/ajax/tauhidadexpert@gmail.com",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json",
+          },
+          body: JSON.stringify({
+            name: data.name,
+            email: data.email,
+            website: data.website || "Not provided",
+            message: data.message,
+            _subject: `New website lead from ${data.name} — tauhid.me`,
+            _template: "table",
+            _captcha: "false",
+          }),
+        }
+      );
       const result = await response.json().catch(() => null);
-      if (!response.ok) {
-        throw new Error(result?.error || "Something went wrong.");
+      if (!response.ok || String(result?.success) !== "true") {
+        throw new Error(
+          result?.message ||
+            "Please email me directly at tauhidadexpert@gmail.com."
+        );
       }
       toast({
         title: "Message Sent Successfully",
