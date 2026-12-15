@@ -61,11 +61,13 @@ export default async function ServiceDetailPage({
     <div className="min-h-screen bg-background text-foreground selection:bg-primary/30 selection:text-primary">
       <Navbar />
 
-      <main className="pt-28 pb-24">
+      <main className="pt-24 pb-24">
         {/* Hero / Header */}
-        <section className="relative pb-16 border-b border-border/50 overflow-hidden">
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(26,115,232,0.14)_0%,transparent_60%)] pointer-events-none" />
-          <div className="container relative z-10 mx-auto px-4 sm:px-6 lg:px-8 max-w-5xl">
+        <section className="relative pt-6 pb-20 border-b border-border/50 overflow-hidden">
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_50%_at_20%_0%,rgba(26,115,232,0.22)_0%,transparent_65%)] pointer-events-none" />
+          <div className="absolute -top-32 right-0 w-[560px] h-[560px] rounded-full bg-primary/10 blur-[140px] pointer-events-none" />
+          <div className="absolute bottom-0 left-1/3 w-[420px] h-[420px] rounded-full bg-amber-500/[0.07] blur-[120px] pointer-events-none" />
+          <div className="container relative z-10 mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl">
             <Link
               href="/#services"
               className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-white transition-colors mb-8"
@@ -74,8 +76,8 @@ export default async function ServiceDetailPage({
               Back to All Services
             </Link>
 
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-              <div className="lg:col-span-8">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 xl:gap-16 items-center">
+              <div className="lg:col-span-7">
                 <div className="flex items-center gap-4 mb-6">
                   <div className="w-14 h-14 rounded-xl bg-primary/10 border border-primary/30 flex items-center justify-center text-primary">
                     <Icon className="w-7 h-7" />
@@ -85,13 +87,13 @@ export default async function ServiceDetailPage({
                   </span>
                 </div>
 
-                <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white tracking-tight mb-4">
+                <h1 className="text-5xl sm:text-6xl xl:text-7xl font-extrabold text-white tracking-tight leading-[1.05] mb-5">
                   {service.title}
                 </h1>
-                <p className="text-xl text-blue-300/90 font-medium mb-6">
+                <p className="text-xl sm:text-2xl text-blue-300/90 font-semibold mb-6 leading-snug">
                   {service.tagline}
                 </p>
-                <p className="text-muted-foreground text-lg leading-relaxed max-w-3xl mb-8">
+                <p className="text-muted-foreground text-lg leading-relaxed max-w-2xl mb-9">
                   {service.overview}
                 </p>
 
@@ -115,17 +117,27 @@ export default async function ServiceDetailPage({
                     <a href="#service-portfolio">View Case Studies</a>
                   </Button>
                 </div>
+
+                <div className="mt-10 flex flex-wrap gap-x-8 gap-y-3 text-sm text-muted-foreground">
+                  <span><strong className="text-white font-bold">4,500+</strong> projects completed</span>
+                  <span><strong className="text-white font-bold">6+ years</strong> experience</span>
+                  <span><strong className="text-white font-bold">15+</strong> countries served</span>
+                </div>
               </div>
 
-              <div className="lg:col-span-4 flex justify-center lg:justify-end">
-                <div className="relative w-full max-w-xs sm:max-w-sm">
+              <div className="lg:col-span-5 flex justify-center lg:justify-end">
+                <div className="relative w-full max-w-sm sm:max-w-md">
                   <div className="absolute -inset-1 rounded-2xl bg-gradient-to-tr from-primary/40 via-blue-500/20 to-amber-500/30 blur-xl opacity-75"></div>
                   <div className="relative rounded-2xl overflow-hidden border border-white/10 bg-card/60 backdrop-blur-sm shadow-2xl">
                     <img
                       src="/images/service-hero-portrait.jpg"
                       alt="Md. Tauhidul Islam Tuhin"
-                      className="w-full h-auto object-cover aspect-[4/5]"
+                      className="w-full h-auto object-cover aspect-[4/4.6]"
                     />
+                    <div className="absolute bottom-4 left-4 right-4 rounded-xl bg-black/55 backdrop-blur-md border border-white/10 px-4 py-3">
+                      <p className="text-white font-bold text-sm">Md. Tauhidul Islam Tuhin</p>
+                      <p className="text-blue-300 text-xs font-medium">AI-Driven Marketing Expert &amp; Automation Specialist</p>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -135,11 +147,11 @@ export default async function ServiceDetailPage({
 
         {/* What's Included */}
         <section className="py-16 border-b border-border/50">
-          <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-5xl">
+          <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl">
             <h2 className="text-primary font-semibold tracking-wider uppercase text-sm mb-2">
               Deliverables
             </h2>
-            <h3 className="text-2xl sm:text-3xl font-bold text-white mb-8">
+            <h3 className="text-3xl sm:text-4xl font-bold text-white mb-10 tracking-tight">
               What&apos;s Included in {service.title}
             </h3>
 
@@ -147,7 +159,7 @@ export default async function ServiceDetailPage({
               {service.highlights.map((item, idx) => (
                 <div
                   key={idx}
-                  className="bg-card/80 border border-border/60 rounded-xl p-5 flex items-start gap-4 hover:border-primary/40 transition-colors"
+                  className="bg-card/80 border border-border/60 rounded-2xl p-6 flex items-start gap-4 hover:border-primary/40 hover:-translate-y-0.5 transition-all"
                 >
                   <CheckCircle2 className="w-6 h-6 text-primary shrink-0 mt-0.5" />
                   <p className="text-white font-medium leading-relaxed">{item}</p>
@@ -159,11 +171,11 @@ export default async function ServiceDetailPage({
 
         {/* 4-Step Process */}
         <section className="py-16 border-b border-border/50 bg-card/20">
-          <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-5xl">
+          <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl">
             <h2 className="text-primary font-semibold tracking-wider uppercase text-sm mb-2">
               Execution Framework
             </h2>
-            <h3 className="text-2xl sm:text-3xl font-bold text-white mb-10">
+            <h3 className="text-3xl sm:text-4xl font-bold text-white mb-10 tracking-tight">
               How We Drive Results
             </h3>
 
@@ -171,7 +183,7 @@ export default async function ServiceDetailPage({
               {service.process.map((step) => (
                 <div
                   key={step.step}
-                  className="bg-card border border-border/50 rounded-xl p-6 relative overflow-hidden"
+                  className="bg-card border border-border/50 rounded-2xl p-7 relative overflow-hidden hover:border-primary/40 transition-colors"
                 >
                   <span className="text-3xl font-extrabold text-primary/25 block mb-3">
                     {step.step}
@@ -188,7 +200,7 @@ export default async function ServiceDetailPage({
 
         {/* Service Portfolio / Case Studies */}
         <section id="service-portfolio" className="py-20">
-          <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-5xl">
+          <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl">
             <div className="flex items-center gap-2 text-primary font-semibold tracking-wider uppercase text-sm mb-2">
               <Sparkles className="w-4 h-4" />
               <span>Service Portfolio</span>
