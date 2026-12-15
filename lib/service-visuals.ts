@@ -97,6 +97,55 @@ export const serviceVisuals: Record<string, ServiceVisual[]> = {
   ],
   "tracking-analytics": [
     {
+      src: img("meta-events-manager.jpg"),
+      type: "image",
+      badge: "Real Setup Screenshot",
+      title: "Meta Pixel + CAPI Events Firing",
+      caption:
+        "ViewContent, InitiateCheckout, AddToCart and Purchase events received from both Browser and Server — deduplicated in Events Manager.",
+    },
+    {
+      src: img("enhanced-conversion-gtm-video.mp4"),
+      type: "video",
+      poster: img("enhanced-conversion-poster.jpg"),
+      badge: "Setup Video",
+      title: "Enhanced Conversions via GTM",
+      caption:
+        "Live setup session: Google Ads Enhanced Conversions configured with Google Tag Manager on Shopify & WordPress, verified in GTM Preview.",
+    },
+    {
+      src: img("gtm-server-preview.jpg"),
+      type: "image",
+      badge: "Real Setup Screenshot",
+      title: "GTM Server Container Preview",
+      caption:
+        "Server-side GTM preview showing page_view, add_to_cart and view_item events flowing through the server container.",
+    },
+    {
+      src: img("facebook-capi-gtm.jpg"),
+      type: "image",
+      badge: "Work Visual",
+      title: "Facebook Conversion API with GTM",
+      caption:
+        "Browser pixel + server-side API sending the same events to Meta — for Shopify and WordPress stores.",
+    },
+    {
+      src: img("google-ads-conversion-tracking.jpg"),
+      type: "image",
+      badge: "Work Visual",
+      title: "Google Ads Conversion Tracking",
+      caption:
+        "GA4 + GTM + Enhanced Conversions + server-side tracking, set up as one clean system.",
+    },
+    {
+      src: img("conversion-tracking-workspace.jpg"),
+      type: "image",
+      badge: "Work Visual",
+      title: "Conversion Tracking — The Missing Piece",
+      caption:
+        "Every purchase, lead and form submission measured across Google, Meta, Instagram and TikTok.",
+    },
+    {
       src: img("server-side-tracking.jpg"),
       type: "image",
       badge: "Work Visual",
