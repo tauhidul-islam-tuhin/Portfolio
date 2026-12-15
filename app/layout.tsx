@@ -2,25 +2,25 @@ import type { Metadata } from 'next';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'Md. Tauhidul Islam Tuhin | Digital Marketing Specialist & Operations Manager',
+  title: 'Md. Tauhidul Islam Tuhin | AI-Driven Marketing Expert & Automation Specialist',
   description:
-    'Official portfolio of Md. Tauhidul Islam Tuhin — Operations Manager & Performance Marketing Specialist with 6+ years experience in Google Ads, Meta Ads, Server-Side Tracking, GTM, and GA4 attribution.',
+    'Official portfolio of Md. Tauhidul Islam Tuhin — AI-Driven Marketing Expert & Operations Manager with 6+ years experience in full-spectrum Digital Marketing, AI Workflows, Marketing Automation, Paid Ads, and Server-Side Tracking.',
   keywords: [
     'Md. Tauhidul Islam Tuhin',
+    'AI-Driven Marketing Expert',
+    'Marketing Automation',
     'Performance Marketing',
     'Google Ads Specialist',
     'Meta Ads Expert',
     'Server-Side Tracking',
-    'Google Tag Manager',
-    'Meta CAPI',
     'Operations Manager',
     'Digital Marketing Dhaka'
   ],
   authors: [{ name: 'Md. Tauhidul Islam Tuhin' }],
   openGraph: {
-    title: 'Md. Tauhidul Islam Tuhin | Performance Marketing & Tracking Specialist',
+    title: 'Md. Tauhidul Islam Tuhin | AI-Driven Marketing Expert & Automation Specialist',
     description:
-      'Scale your business through high-ROI Google Ads, Meta Ads, and enterprise Server-Side Tracking Architecture.',
+      'Scale your business with AI-Driven Marketing, Marketing Automation, Full-Funnel Paid Ads, and enterprise Server-Side Tracking.',
     type: 'website',
     locale: 'en_US'
   }
