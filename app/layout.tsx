@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import './globals.css';
+import MotionFX from '@/components/MotionFX';
 
 export const metadata: Metadata = {
   title: 'Md. Tauhidul Islam Tuhin | AI-Driven Marketing Expert & Automation Specialist',
@@ -38,6 +39,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         />
       </head>
       <body className="antialiased selection:bg-blue-600/30 selection:text-white font-sans bg-[#030712] text-white">
+        <MotionFX />
         {children}
       </body>
     </html>
