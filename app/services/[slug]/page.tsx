@@ -1,0 +1,268 @@
+import React from "react";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import {
+  ArrowLeft,
+  ArrowRight,
+  CheckCircle2,
+  Bot,
+  Globe,
+  Mail,
+  Search,
+  Share2,
+  Activity,
+  ShoppingCart,
+  TrendingUp,
+  Layers,
+  Store,
+  MonitorSmartphone,
+  Sparkles,
+} from "lucide-react";
+import Navbar from "@/components/layout/Navbar";
+import Footer from "@/components/layout/Footer";
+import { Button } from "@/components/ui/button";
+import { getServiceBySlug, servicesData } from "@/lib/services-data";
+
+const iconMap = {
+  Bot,
+  Globe,
+  Mail,
+  Search,
+  Share2,
+  Activity,
+  ShoppingCart,
+  TrendingUp,
+  Layers,
+  Store,
+  MonitorSmartphone,
+};
+
+export function generateStaticParams() {
+  return servicesData.map((service) => ({
+    slug: service.slug,
+  }));
+}
+
+export default async function ServiceDetailPage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  const { slug } = await params;
+  const service = getServiceBySlug(slug);
+
+  if (!service) {
+    notFound();
+  }
+
+  const Icon = iconMap[service.iconName];
+
+  return (
+    <div className="min-h-screen bg-background text-foreground selection:bg-primary/30 selection:text-primary">
+      <Navbar />
+
+      <main className="pt-28 pb-24">
+        {/* Hero / Header */}
+        <section className="relative pb-16 border-b border-border/50 overflow-hidden">
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(26,115,232,0.14)_0%,transparent_60%)] pointer-events-none" />
+          <div className="container relative z-10 mx-auto px-4 sm:px-6 lg:px-8 max-w-5xl">
+            <Link
+              href="/#services"
+              className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-white transition-colors mb-8"
+            >
+              <ArrowLeft className="w-4 h-4" />
+              Back to All Services
+            </Link>
+
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+              <div className="lg:col-span-8">
+                <div className="flex items-center gap-4 mb-6">
+                  <div className="w-14 h-14 rounded-xl bg-primary/10 border border-primary/30 flex items-center justify-center text-primary">
+                    <Icon className="w-7 h-7" />
+                  </div>
+                  <span className="px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-semibold uppercase tracking-wider">
+                    Specialized Service
+                  </span>
+                </div>
+
+                <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white tracking-tight mb-4">
+                  {service.title}
+                </h1>
+                <p className="text-xl text-blue-300/90 font-medium mb-6">
+                  {service.tagline}
+                </p>
+                <p className="text-muted-foreground text-lg leading-relaxed max-w-3xl mb-8">
+                  {service.overview}
+                </p>
+
+                <div className="flex flex-wrap gap-4">
+                  <Button
+                    size="lg"
+                    className="h-12 px-7 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-white border-0 shadow-[0_0_25px_rgba(217,119,6,0.25)]"
+                    asChild
+                  >
+                    <Link href="/#contact">
+                      Book a Free Consultation
+                      <ArrowRight className="ml-2 w-4 h-4" />
+                    </Link>
+                  </Button>
+                  <Button
+                    size="lg"
+                    variant="outline"
+                    className="h-12 px-7 border-border hover:bg-card hover:text-white"
+                    asChild
+                  >
+                    <a href="#service-portfolio">View Case Studies</a>
+                  </Button>
+                </div>
+              </div>
+
+              <div className="lg:col-span-4 flex justify-center lg:justify-end">
+                <div className="relative w-full max-w-xs sm:max-w-sm">
+                  <div className="absolute -inset-1 rounded-2xl bg-gradient-to-tr from-primary/40 via-blue-500/20 to-amber-500/30 blur-xl opacity-75"></div>
+                  <div className="relative rounded-2xl overflow-hidden border border-white/10 bg-card/60 backdrop-blur-sm shadow-2xl">
+                    <img
+                      src="/images/service-hero-portrait.jpg"
+                      alt="Md. Tauhidul Islam Tuhin"
+                      className="w-full h-auto object-cover aspect-[4/5]"
+                    />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* What's Included */}
+        <section className="py-16 border-b border-border/50">
+          <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-5xl">
+            <h2 className="text-primary font-semibold tracking-wider uppercase text-sm mb-2">
+              Deliverables
+            </h2>
+            <h3 className="text-2xl sm:text-3xl font-bold text-white mb-8">
+              What&apos;s Included in {service.title}
+            </h3>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+              {service.highlights.map((item, idx) => (
+                <div
+                  key={idx}
+                  className="bg-card/80 border border-border/60 rounded-xl p-5 flex items-start gap-4 hover:border-primary/40 transition-colors"
+                >
+                  <CheckCircle2 className="w-6 h-6 text-primary shrink-0 mt-0.5" />
+                  <p className="text-white font-medium leading-relaxed">{item}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* 4-Step Process */}
+        <section className="py-16 border-b border-border/50 bg-card/20">
+          <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-5xl">
+            <h2 className="text-primary font-semibold tracking-wider uppercase text-sm mb-2">
+              Execution Framework
+            </h2>
+            <h3 className="text-2xl sm:text-3xl font-bold text-white mb-10">
+              How We Drive Results
+            </h3>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              {service.process.map((step) => (
+                <div
+                  key={step.step}
+                  className="bg-card border border-border/50 rounded-xl p-6 relative overflow-hidden"
+                >
+                  <span className="text-3xl font-extrabold text-primary/25 block mb-3">
+                    {step.step}
+                  </span>
+                  <h4 className="text-lg font-bold text-white mb-2">{step.title}</h4>
+                  <p className="text-sm text-muted-foreground leading-relaxed">
+                    {step.detail}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Service Portfolio / Case Studies */}
+        <section id="service-portfolio" className="py-20">
+          <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-5xl">
+            <div className="flex items-center gap-2 text-primary font-semibold tracking-wider uppercase text-sm mb-2">
+              <Sparkles className="w-4 h-4" />
+              <span>Service Portfolio</span>
+            </div>
+            <h3 className="text-2xl sm:text-4xl font-bold text-white mb-10">
+              Proven {service.title} Case Studies
+            </h3>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+              {service.portfolio.map((project, idx) => (
+                <div
+                  key={idx}
+                  className="bg-card border border-border/60 rounded-2xl p-7 hover:border-primary/50 transition-all flex flex-col justify-between"
+                >
+                  <div>
+                    <span className="inline-block text-xs font-semibold uppercase tracking-wider text-amber-400 bg-amber-500/10 border border-amber-500/20 px-3 py-1 rounded-full mb-4">
+                      {project.clientType}
+                    </span>
+                    <h4 className="text-xl font-bold text-white mb-4">
+                      {project.title}
+                    </h4>
+
+                    <div className="space-y-3 text-sm mb-6">
+                      <div>
+                        <span className="text-white font-semibold">Challenge: </span>
+                        <span className="text-muted-foreground">{project.challenge}</span>
+                      </div>
+                      <div>
+                        <span className="text-white font-semibold">Solution: </span>
+                        <span className="text-muted-foreground">{project.solution}</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-3 gap-3 pt-5 border-t border-border/50">
+                    {project.metrics.map((m, mIdx) => (
+                      <div key={mIdx} className="bg-background/70 rounded-lg p-3 text-center border border-border/40">
+                        <div className="text-lg sm:text-xl font-bold text-primary">
+                          {m.value}
+                        </div>
+                        <div className="text-[11px] text-muted-foreground uppercase tracking-wider mt-0.5">
+                          {m.label}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            {/* Bottom CTA */}
+            <div className="mt-16 rounded-2xl bg-gradient-to-r from-primary/15 via-card to-amber-500/10 border border-primary/30 p-8 sm:p-10 text-center">
+              <h4 className="text-2xl sm:text-3xl font-bold text-white mb-3">
+                Ready to Scale With {service.title}?
+              </h4>
+              <p className="text-muted-foreground max-w-xl mx-auto mb-6">
+                Let&apos;s audit your current setup and build a tailored growth roadmap for your business.
+              </p>
+              <Button
+                size="lg"
+                className="h-12 px-8 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-white border-0"
+                asChild
+              >
+                <Link href="/#contact">
+                  Get Your Free Audit
+                  <ArrowRight className="ml-2 w-4 h-4" />
+                </Link>
+              </Button>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <Footer />
+    </div>
+  );
+}
