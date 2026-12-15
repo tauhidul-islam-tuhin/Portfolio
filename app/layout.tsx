@@ -19,6 +19,9 @@ export const metadata: Metadata = {
     'Digital Marketing Dhaka'
   ],
   authors: [{ name: 'Md. Tauhidul Islam Tuhin' }],
+  verification: {
+    google: 'aCYcLKl71uLjLMAXbcley3a7LDoWuwomYHwn1ecxetE'
+  },
   alternates: { canonical: '/' },
   icons: { icon: '/images/tuhin-portrait-office-dark.jpg' },
   openGraph: {
