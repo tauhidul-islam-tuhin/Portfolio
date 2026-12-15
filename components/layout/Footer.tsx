@@ -9,7 +9,7 @@ export default function Footer() {
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
           <div className="md:col-span-2">
-            <a href="#" className="text-xl font-bold font-heading text-white tracking-tight flex items-center gap-2 mb-4">
+            <a href="/" className="text-xl font-bold font-heading text-white tracking-tight flex items-center gap-2 mb-4">
               <div className="w-8 h-8 bg-primary rounded-md flex items-center justify-center">
                 <span className="text-white font-bold text-sm">ST</span>
               </div>
@@ -24,20 +24,20 @@ export default function Footer() {
           <div>
             <h4 className="font-semibold text-white mb-4">Navigation</h4>
             <ul className="space-y-2 text-sm text-muted-foreground">
-              <li><a href="#about" className="hover:text-primary transition-colors">About</a></li>
-              <li><a href="#services" className="hover:text-primary transition-colors">Services</a></li>
-              <li><a href="#results" className="hover:text-primary transition-colors">Case Studies</a></li>
-              <li><a href="#contact" className="hover:text-primary transition-colors">Contact</a></li>
+              <li><a href="/#about" className="hover:text-primary transition-colors">About</a></li>
+              <li><a href="/#services" className="hover:text-primary transition-colors">Services</a></li>
+              <li><a href="/#results" className="hover:text-primary transition-colors">Case Studies</a></li>
+              <li><a href="/#contact" className="hover:text-primary transition-colors">Contact</a></li>
             </ul>
           </div>
           
           <div>
             <h4 className="font-semibold text-white mb-4">Services</h4>
             <ul className="space-y-2 text-sm text-muted-foreground">
-              <li>Google Ads Management</li>
-              <li>Meta Ads Campaigns</li>
-              <li>Tracking & Analytics</li>
-              <li>Conversion Rate Optimization</li>
+              <li><a href="/services/google-ads-management" className="hover:text-primary transition-colors">Google Ads Management</a></li>
+              <li><a href="/services/meta-ads-campaigns" className="hover:text-primary transition-colors">Meta Ads Campaigns</a></li>
+              <li><a href="/services/tracking-analytics" className="hover:text-primary transition-colors">Tracking &amp; Analytics</a></li>
+              <li><a href="/services/conversion-rate-optimization" className="hover:text-primary transition-colors">Conversion Rate Optimization</a></li>
             </ul>
           </div>
         </div>
@@ -47,8 +47,8 @@ export default function Footer() {
             &copy; {currentYear} Tauhid.M. All rights reserved.
           </p>
           <div className="flex items-center gap-4 text-sm text-muted-foreground">
-            <a href="#" className="hover:text-white transition-colors">Privacy Policy</a>
-            <a href="#" className="hover:text-white transition-colors">Terms of Service</a>
+            <a href="mailto:tauhidadexpert@gmail.com" className="hover:text-white transition-colors">tauhidadexpert@gmail.com</a>
+            <a href="https://wa.me/8801791997966" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">WhatsApp</a>
           </div>
         </div>
       </div>
