@@ -45,11 +45,11 @@ export default async function CaseStudyDetailPage({
     <div className="min-h-screen bg-background text-foreground selection:bg-primary/30 selection:text-primary">
       <Navbar />
 
-      <main className="pt-28 pb-24">
+      <main className="pt-24 pb-24">
         {/* Hero Header */}
         <section className="relative pb-16 border-b border-border/50 overflow-hidden">
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(26,115,232,0.14)_0%,transparent_60%)] pointer-events-none" />
-          <div className="container relative z-10 mx-auto px-4 sm:px-6 lg:px-8 max-w-5xl">
+          <div className="container relative z-10 mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl">
             <Link
               href="/#results"
               className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-white transition-colors mb-8"
@@ -67,8 +67,8 @@ export default async function CaseStudyDetailPage({
               </span>
             </div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-              <div className="lg:col-span-8">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 xl:gap-16 items-center">
+              <div className="lg:col-span-7">
                 <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white tracking-tight mb-4">
                   {study.client}
                 </h1>
@@ -87,7 +87,7 @@ export default async function CaseStudyDetailPage({
                 </Button>
               </div>
 
-              <div className="lg:col-span-4">
+              <div className="lg:col-span-5">
                 <div className="bg-card border border-primary/30 rounded-2xl p-8 text-center relative overflow-hidden">
                   <div className="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-primary/10 text-primary mb-4">
                     <Icon className="w-6 h-6" />
@@ -106,7 +106,7 @@ export default async function CaseStudyDetailPage({
 
         {/* Challenge & Strategy */}
         <section className="py-16 border-b border-border/50">
-          <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-5xl">
+          <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
               <div className="bg-card/70 border border-border/60 rounded-2xl p-7">
                 <h2 className="text-sm font-semibold text-amber-400 uppercase tracking-wider mb-3">
@@ -130,7 +130,7 @@ export default async function CaseStudyDetailPage({
 
         {/* Execution Breakdown */}
         <section className="py-16 border-b border-border/50 bg-card/20">
-          <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-5xl">
+          <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl">
             <h2 className="text-primary font-semibold tracking-wider uppercase text-sm mb-2">
               Execution
             </h2>
@@ -154,7 +154,7 @@ export default async function CaseStudyDetailPage({
 
         {/* Key Results & Tools */}
         <section className="py-16">
-          <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-5xl">
+          <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl">
             <h2 className="text-primary font-semibold tracking-wider uppercase text-sm mb-2">
               Verified Impact
             </h2>
