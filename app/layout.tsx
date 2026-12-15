@@ -3,6 +3,7 @@ import './globals.css';
 import MotionFX from '@/components/MotionFX';
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://www.tauhid.me'),
   title: 'Md. Tauhidul Islam Tuhin | AI-Driven Marketing Expert & Automation Specialist',
   description:
     'Official portfolio of Md. Tauhidul Islam Tuhin — AI-Driven Marketing Expert & Operations Manager with 6+ years experience in full-spectrum Digital Marketing, AI Workflows, Marketing Automation, Paid Ads, and Server-Side Tracking.',
@@ -18,12 +19,29 @@ export const metadata: Metadata = {
     'Digital Marketing Dhaka'
   ],
   authors: [{ name: 'Md. Tauhidul Islam Tuhin' }],
+  alternates: { canonical: '/' },
+  icons: { icon: '/images/tuhin-portrait-office-dark.jpg' },
   openGraph: {
     title: 'Md. Tauhidul Islam Tuhin | AI-Driven Marketing Expert & Automation Specialist',
     description:
       'Scale your business with AI-Driven Marketing, Marketing Automation, Full-Funnel Paid Ads, and enterprise Server-Side Tracking.',
+    url: 'https://www.tauhid.me',
+    siteName: 'tauhid.me',
     type: 'website',
-    locale: 'en_US'
+    locale: 'en_US',
+    images: [
+      {
+        url: '/images/tuhin-portrait-office-dark.jpg',
+        alt: 'Md. Tauhidul Islam Tuhin — AI-Driven Marketing Expert & Automation Specialist'
+      }
+    ]
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Md. Tauhidul Islam Tuhin | AI-Driven Marketing Expert & Automation Specialist',
+    description:
+      'Scale your business with AI-Driven Marketing, Marketing Automation, Full-Funnel Paid Ads, and enterprise Server-Side Tracking.',
+    images: ['/images/tuhin-portrait-office-dark.jpg']
   }
 };
 
