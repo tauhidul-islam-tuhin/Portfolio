@@ -127,7 +127,7 @@ export default function Contact() {
                 </div>
                 <div>
                   <p className="text-sm text-muted-foreground font-medium">WhatsApp</p>
-                  <a href="#" className="text-white font-semibold hover:text-green-500 transition-colors">+880 1234-567890</a>
+                  <a href="https://wa.me/8801791997966?text=Hi%20Tuhin%2C%20I%20found%20your%20website%20tauhid.me%20and%20I%20want%20to%20discuss%20my%20project." target="_blank" rel="noopener noreferrer" className="text-white font-semibold hover:text-green-500 transition-colors">+880 1791-997966</a>
                 </div>
               </div>
             </div>
