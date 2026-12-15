@@ -16,11 +16,11 @@ export default function Navbar() {
   }, []);
 
   const navLinks = [
-    { name: "About", href: "#about" },
-    { name: "Services", href: "#services" },
-    { name: "Results", href: "#results" },
-    { name: "Agency", href: "#agency" },
-    { name: "Testimonials", href: "#testimonials" },
+    { name: "About", href: "/#about" },
+    { name: "Services", href: "/#services" },
+    { name: "Results", href: "/#results" },
+    { name: "Agency", href: "/#agency" },
+    { name: "Testimonials", href: "/#testimonials" },
   ];
 
   return (
@@ -33,7 +33,7 @@ export default function Navbar() {
     >
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between">
-          <a href="#" className="text-xl font-bold font-heading text-white tracking-tight flex items-center gap-2">
+          <a href="/" className="text-xl font-bold font-heading text-white tracking-tight flex items-center gap-2">
             <div className="w-8 h-8 bg-primary rounded-md flex items-center justify-center">
               <span className="text-white font-bold text-sm">ST</span>
             </div>
@@ -57,7 +57,7 @@ export default function Navbar() {
               asChild
               className="bg-primary hover:bg-primary/90 text-white shadow-[0_0_20px_rgba(26,115,232,0.3)] border border-primary/50 font-semibold"
             >
-              <a href="#contact">Start Growing</a>
+              <a href="/#contact">Start Growing</a>
             </Button>
           </div>
 
@@ -86,7 +86,7 @@ export default function Navbar() {
             </a>
           ))}
           <Button asChild className="w-full bg-primary hover:bg-primary/90 mt-2">
-            <a href="#contact" onClick={() => setIsMobileMenuOpen(false)}>Start Growing Today</a>
+            <a href="/#contact" onClick={() => setIsMobileMenuOpen(false)}>Start Growing Today</a>
           </Button>
         </div>
       )}
