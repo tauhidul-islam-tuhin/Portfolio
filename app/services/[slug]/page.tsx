@@ -22,6 +22,7 @@ import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import { Button } from "@/components/ui/button";
 import { getServiceBySlug, servicesData } from "@/lib/services-data";
+import { serviceVisuals } from "@/lib/service-visuals";
 
 const iconMap = {
   Bot,
@@ -56,6 +57,7 @@ export default async function ServiceDetailPage({
   }
 
   const Icon = iconMap[service.iconName];
+  const visuals = serviceVisuals[service.slug] ?? [];
 
   return (
     <div className="min-h-screen bg-background text-foreground selection:bg-primary/30 selection:text-primary">
@@ -197,6 +199,67 @@ export default async function ServiceDetailPage({
             </div>
           </div>
         </section>
+
+        {/* Visual Portfolio — real screenshots, videos & work visuals */}
+        {visuals.length > 0 && (
+          <section className="py-16 border-b border-border/50">
+            <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl">
+              <div className="flex items-center gap-2 text-primary font-semibold tracking-wider uppercase text-sm mb-2">
+                <Sparkles className="w-4 h-4" />
+                <span>Visual Portfolio</span>
+              </div>
+              <h3 className="text-3xl sm:text-4xl font-bold text-white mb-4 tracking-tight">
+                {service.title} — Results You Can See
+              </h3>
+              <p className="text-muted-foreground max-w-2xl mb-10">
+                Real campaign screenshots, account videos and work visuals from
+                this service line.
+              </p>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                {visuals.map((visual) => (
+                  <figure
+                    key={visual.src}
+                    className="group bg-card border border-border/60 rounded-2xl overflow-hidden hover:border-primary/50 transition-all hover:-translate-y-1"
+                  >
+                    <div className="relative bg-black/40">
+                      {visual.type === "video" ? (
+                        <video
+                          src={visual.src}
+                          poster={visual.poster}
+                          controls
+                          muted
+                          loop
+                          playsInline
+                          preload="metadata"
+                          className="w-full aspect-video object-cover"
+                        />
+                      ) : (
+                        <img
+                          src={visual.src}
+                          alt={visual.title}
+                          loading="lazy"
+                          className="w-full aspect-[16/10] object-cover object-top group-hover:scale-[1.02] transition-transform duration-500"
+                        />
+                      )}
+                      <span className="absolute top-4 left-4 text-[11px] font-bold uppercase tracking-wider text-white bg-primary/90 backdrop-blur px-3 py-1.5 rounded-full shadow-lg">
+                        {visual.badge}
+                      </span>
+                    </div>
+                    <figcaption className="p-6">
+                      <h4 className="text-lg font-bold text-white mb-2">
+                        {visual.title}
+                      </h4>
+                      <p className="text-sm text-muted-foreground leading-relaxed">
+                        {visual.caption}
+                      </p>
+                    </figcaption>
+                  </figure>
+                ))}
+              </div>
+            </div>
+          </section>
+        )}
 
         {/* Service Portfolio / Case Studies */}
         <section id="service-portfolio" className="py-20">
