@@ -9,6 +9,7 @@ import {
   SiGoogletagmanager,
   SiGoogleanalytics,
   SiShopify,
+  SiTiktok,
   SiWordpress,
 } from "react-icons/si";
 import { servicesData } from "@/lib/services-data";
@@ -21,6 +22,8 @@ const renderServiceLogo = (slug: string) => {
       return <SiGoogleads className="w-6 h-6 text-[#4285F4]" />;
     case "meta-ads-campaigns":
       return <SiMeta className="w-6 h-6 text-[#0668E1]" />;
+    case "tiktok-ads-management":
+      return <SiTiktok className="w-6 h-6 text-white" />;
     case "tracking-analytics":
       return (
         <div className="flex items-center gap-1.5">
