@@ -36,6 +36,14 @@ export const serviceVisuals: Record<string, ServiceVisual[]> = {
   ],
   "google-ads-management": [
     {
+      src: img("google-ads-roas-517-dec2026.jpg"),
+      type: "image",
+      badge: "Real Result Screenshot",
+      title: "517.46% ROAS — Google Ads",
+      caption:
+        "December 1–16, 2026: €1.56K cost generated 8.07K conversion value at €11.57 cost per conversion across 3 campaigns.",
+    },
+    {
       src: img("google-ads-roas-4513.jpg"),
       type: "image",
       badge: "Real Result Screenshot",
