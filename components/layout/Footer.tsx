@@ -27,6 +27,7 @@ export default function Footer() {
               <li><a href="/#about" className="hover:text-primary transition-colors">About</a></li>
               <li><a href="/#services" className="hover:text-primary transition-colors">Services</a></li>
               <li><a href="/#results" className="hover:text-primary transition-colors">Case Studies</a></li>
+              <li><a href="/blog" className="hover:text-primary transition-colors">Blog</a></li>
               <li><a href="/#contact" className="hover:text-primary transition-colors">Contact</a></li>
             </ul>
           </div>
