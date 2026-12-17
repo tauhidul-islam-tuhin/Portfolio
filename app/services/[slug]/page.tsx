@@ -16,6 +16,7 @@ import {
   Layers,
   Store,
   MonitorSmartphone,
+  Music2,
   Sparkles,
 } from "lucide-react";
 import Navbar from "@/components/layout/Navbar";
@@ -36,6 +37,7 @@ const iconMap = {
   Layers,
   Store,
   MonitorSmartphone,
+  Music2,
 };
 
 export function generateStaticParams() {
@@ -58,6 +60,7 @@ export default async function ServiceDetailPage({
 
   const Icon = iconMap[service.iconName];
   const visuals = serviceVisuals[service.slug] ?? [];
+  const previewVisuals = visuals.slice(0, 6);
 
   return (
     <div className="min-h-screen bg-background text-foreground selection:bg-primary/30 selection:text-primary">
@@ -201,7 +204,7 @@ export default async function ServiceDetailPage({
         </section>
 
         {/* Visual Portfolio — real screenshots, videos & work visuals */}
-        {visuals.length > 0 && (
+        {true && (
           <section className="py-16 border-b border-border/50">
             <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl">
               <div className="flex items-center gap-2 text-primary font-semibold tracking-wider uppercase text-sm mb-2">
@@ -217,7 +220,7 @@ export default async function ServiceDetailPage({
               </p>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                {visuals.map((visual) => (
+                {previewVisuals.map((visual) => (
                   <figure
                     key={visual.src}
                     className="group bg-card border border-border/60 rounded-2xl overflow-hidden hover:border-primary/50 transition-all hover:-translate-y-1"
@@ -257,11 +260,35 @@ export default async function ServiceDetailPage({
                   </figure>
                 ))}
               </div>
+
+              {visuals.length === 0 && (
+                <div className="rounded-3xl border border-dashed border-border bg-card/50 px-6 py-14 text-center">
+                  <p className="text-xl font-bold text-white mb-2">Results are being added</p>
+                  <p className="text-muted-foreground">New performance screenshots will appear here as campaigns deliver.</p>
+                </div>
+              )}
+
+              <div className="mt-12 text-center">
+                <Button
+                  size="lg"
+                  className="h-12 px-9 py-3.5 bg-gradient-to-r from-primary to-blue-500 hover:from-blue-500 hover:to-primary text-white border-0 shadow-[0_12px_35px_rgba(26,115,232,0.35)]"
+                  asChild
+                >
+                  <Link href={`/services/${service.slug}/portfolio`}>
+                    See More{visuals.length > 6 ? ` (${visuals.length} Results)` : " Portfolio"}
+                    <ArrowRight className="ml-2 w-4 h-4" />
+                  </Link>
+                </Button>
+                <p className="mt-3 text-sm text-muted-foreground">
+                  Showing {previewVisuals.length} of {visuals.length} portfolio items
+                </p>
+              </div>
             </div>
           </section>
         )}
 
         {/* Service Portfolio / Case Studies */}
+        {service.portfolio.length > 0 && (
         <section id="service-portfolio" className="py-20">
           <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl">
             <div className="flex items-center gap-2 text-primary font-semibold tracking-wider uppercase text-sm mb-2">
@@ -335,6 +362,7 @@ export default async function ServiceDetailPage({
             </div>
           </div>
         </section>
+        )}
       </main>
 
       <Footer />
