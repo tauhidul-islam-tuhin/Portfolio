@@ -23,7 +23,8 @@ export interface ServiceDetail {
     | "TrendingUp"
     | "Layers"
     | "Store"
-    | "MonitorSmartphone";
+    | "MonitorSmartphone"
+    | "Music2";
   highlights: string[];
   process: { step: string; title: string; detail: string }[];
   portfolio: ServicePortfolioItem[];
@@ -215,6 +216,29 @@ export const servicesData: ServiceDetail[] = [
         ],
       },
     ],
+  },
+  {
+    slug: "tiktok-ads-management",
+    title: "TikTok Ads Management",
+    tagline: "Scroll-stopping creative that turns views into buyers.",
+    description:
+      "TikTok Spark Ads, Shop campaigns and UGC creative testing built for profitable scale.",
+    overview:
+      "TikTok rewards native creative and fast testing. We build hook-first UGC angles, Spark Ads from winning organic posts, and TikTok Shop / website conversion campaigns — then scale only the creatives the data proves.",
+    iconName: "Music2",
+    highlights: [
+      "UGC Hook & Creative Angle Testing System",
+      "Spark Ads & TikTok Shop Campaigns",
+      "Pixel + Events API Conversion Tracking",
+      "Creative Fatigue Monitoring & Refresh Cycles",
+    ],
+    process: [
+      { step: "01", title: "Creative & Account Audit", detail: "Review hooks, watch time, CTR and conversion tracking accuracy." },
+      { step: "02", title: "Hook Testing Matrix", detail: "Launch multiple UGC angles in small test budgets to find winners fast." },
+      { step: "03", title: "Spark & Scale", detail: "Boost winning posts with Spark Ads and scale budgets in controlled steps." },
+      { step: "04", title: "Refresh & Optimize", detail: "Replace fatigued creatives and keep CPA stable as spend grows." },
+    ],
+    portfolio: [],
   },
   {
     slug: "tracking-analytics",

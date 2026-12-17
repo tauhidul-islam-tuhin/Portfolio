@@ -103,6 +103,7 @@ export const serviceVisuals: Record<string, ServiceVisual[]> = {
         "Hook → Hold → Payoff creative testing system behind every scaling Meta campaign.",
     },
   ],
+  "tiktok-ads-management": [],
   "tracking-analytics": [
     {
       src: img("meta-events-manager.jpg"),
