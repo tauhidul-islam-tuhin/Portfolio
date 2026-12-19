@@ -46,6 +46,19 @@ export function generateStaticParams() {
   }));
 }
 
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const service = getServiceBySlug(slug);
+  if (!service) return {};
+  return {
+    title: `${service.title} Services | Tauhidul Islam Tuhin`,
+    description: service.description,
+    alternates: { canonical: `/services/${service.slug}` },
+    openGraph: { title: `${service.title} | tauhid.me`, description: service.description, url: `https://www.tauhid.me/services/${service.slug}`, type: 'website' as const },
+  };
+}
+
 export default async function ServiceDetailPage({
   params,
 }: {
