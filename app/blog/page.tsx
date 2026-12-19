@@ -94,7 +94,7 @@ export default function BlogPage() {
             <a href={`/blog/${featured.slug}`} className="group block overflow-hidden rounded-3xl border border-white/10 bg-white/[0.03] transition hover:border-blue-500/40 hover:bg-white/[0.05]">
               <div className="grid md:grid-cols-2">
                 <div className="relative min-h-64 overflow-hidden">
-                  <BlogCover category={featured.category} title={featured.title} large />
+                  <BlogCover category={featured.category} title={featured.title} cover={featured.cover} large />
                 </div>
                 <div className="p-8 md:p-10 flex flex-col justify-center">
                   <h2 className="text-2xl md:text-3xl font-extrabold text-white leading-tight group-hover:text-blue-300 transition-colors">{featured.title}</h2>
@@ -113,7 +113,7 @@ export default function BlogPage() {
               {rest.map((post) => (
                 <a key={post.slug} href={`/blog/${post.slug}`} className="group flex flex-col overflow-hidden rounded-3xl border border-white/10 bg-white/[0.03] transition hover:-translate-y-1 hover:border-blue-500/40 hover:bg-white/[0.05]">
                   <div className="relative h-40 overflow-hidden">
-                    <BlogCover category={post.category} />
+                    <BlogCover category={post.category} title={post.title} cover={post.cover} />
                   </div>
                   <div className="flex flex-1 flex-col p-6">
                     <span className="font-mono text-xs text-slate-500">{formatDate(post.date)} · {post.readingMinutes} min read</span>
