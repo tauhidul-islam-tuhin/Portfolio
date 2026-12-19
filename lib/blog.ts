@@ -67,3 +67,43 @@ export function formatDate(date: string): string {
   const d = new Date(date + 'T00:00:00Z');
   return d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
 }
+
+export interface BlogFaq {
+  question: string;
+  answer: string;
+}
+
+function stripMarkdown(text: string): string {
+  return text
+    .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
+    .replace(/\*\*([^*]+)\*\*/g, '$1')
+    .replace(/\*([^*]+)\*/g, '$1')
+    .replace(/`([^`]+)`/g, '$1')
+    .replace(/^>\s?/gm, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+/**
+ * Extract Q&A pairs from a post's "## Frequently Asked Questions" (or "## FAQ")
+ * section, where each question is a "### ..." heading followed by its answer.
+ * Used for FAQPage structured data; returns [] when the post has no FAQ section.
+ */
+export function extractFaqs(content: string): BlogFaq[] {
+  const sectionMatch = content.match(/^##\s+(?:Frequently Asked Questions|FAQ)\s*$/im);
+  if (!sectionMatch || sectionMatch.index === undefined) return [];
+  const rest = content.slice(sectionMatch.index + sectionMatch[0].length);
+  const nextSection = rest.search(/^##\s+/m);
+  const section = nextSection === -1 ? rest : rest.slice(0, nextSection);
+
+  const faqs: BlogFaq[] = [];
+  const parts = section.split(/^###\s+/m).slice(1);
+  for (const part of parts) {
+    const newline = part.indexOf('\n');
+    if (newline === -1) continue;
+    const question = stripMarkdown(part.slice(0, newline));
+    const answer = stripMarkdown(part.slice(newline + 1));
+    if (question && answer) faqs.push({ question, answer });
+  }
+  return faqs;
+}
