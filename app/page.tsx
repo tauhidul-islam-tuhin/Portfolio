@@ -7,12 +7,14 @@ import Skills from "@/components/sections/Skills";
 import Agency from "@/components/sections/Agency";
 import Testimonials from "@/components/sections/Testimonials";
 import Contact from "@/components/sections/Contact";
+import { ProofStrip, LatestBlog, Faq, HomeSchema, StickyCta, Process } from "@/components/sections/HomeExtras";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 
 export default function Home() {
   return (
     <div className="min-h-screen bg-background text-foreground selection:bg-primary/30 selection:text-primary">
+      <HomeSchema />
       <Navbar />
       <main>
         <Hero />
@@ -32,15 +34,20 @@ export default function Home() {
           </div>
         </div>
 
+        <ProofStrip />
         <About />
         <Services />
         <Results />
         <Skills />
         <Agency />
         <Testimonials />
+        <Process />
+        <LatestBlog />
+        <Faq />
         <Contact />
       </main>
       <Footer />
+      <StickyCta />
     </div>
   );
 }
