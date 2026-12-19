@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import './globals.css';
 import MotionFX from '@/components/MotionFX';
+import ClickTracking from '@/components/ClickTracking';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://www.tauhid.me'),
@@ -87,6 +88,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           />
         </noscript>
         <MotionFX />
+        <ClickTracking />
         {children}
       </body>
     </html>
