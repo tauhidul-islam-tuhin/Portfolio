@@ -27,6 +27,19 @@ export function generateStaticParams() {
   }));
 }
 
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const study = getCaseStudyBySlug(slug);
+  if (!study) return {};
+  return {
+    title: `${study.client} Case Study (${study.industry}) | Tauhidul Islam Tuhin`,
+    description: study.description,
+    alternates: { canonical: `/case-studies/${study.slug}` },
+    openGraph: { title: `${study.client} Case Study | tauhid.me`, description: study.description, url: `https://www.tauhid.me/case-studies/${study.slug}`, type: 'article' as const },
+  };
+}
+
 export default async function CaseStudyDetailPage({
   params,
 }: {
