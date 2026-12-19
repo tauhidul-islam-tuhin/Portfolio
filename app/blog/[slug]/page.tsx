@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 import BlogContent from '@/components/BlogContent';
+import BlogCover from '@/components/BlogCover';
 import { getAllPosts, getPostBySlug, formatDate } from '@/lib/blog';
 
 export function generateStaticParams() {
@@ -116,12 +117,8 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
             <span className="ml-auto font-mono text-sm text-slate-500">{formatDate(post.date)} · {post.readingMinutes} min read</span>
           </div>
 
-          <div className={`relative mt-10 h-56 md:h-72 overflow-hidden rounded-3xl bg-gradient-to-br ${CATEGORY_GRADIENTS[post.category] || CATEGORY_GRADIENTS['Marketing']}`}>
-            <div className="absolute -right-16 -top-16 h-64 w-64 rounded-full bg-white/15 blur-3xl" />
-            <div className="absolute -left-10 bottom-0 h-44 w-44 rounded-full bg-black/25 blur-2xl" />
-            <div className="absolute inset-0 flex items-end p-8">
-              <span className="font-mono text-sm font-bold uppercase tracking-widest text-white/90">{post.category} · tauhid.me/blog</span>
-            </div>
+          <div className="relative mt-10 h-56 md:h-72 overflow-hidden rounded-3xl">
+            <BlogCover category={post.category} title={post.title} large />
           </div>
 
           <div className="mt-4">
