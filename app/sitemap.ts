@@ -25,6 +25,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.7
     })),
     { url: `${base}/blog`, changeFrequency: 'daily' as const, priority: 0.85 },
+    { url: `${base}/about`, changeFrequency: 'monthly' as const, priority: 0.8 },
+    { url: `${base}/contact`, changeFrequency: 'monthly' as const, priority: 0.7 },
+    { url: `${base}/privacy-policy`, changeFrequency: 'yearly' as const, priority: 0.4 },
+    { url: `${base}/terms`, changeFrequency: 'yearly' as const, priority: 0.4 },
+    { url: `${base}/disclaimer`, changeFrequency: 'yearly' as const, priority: 0.4 },
     ...getAllPosts().map((p) => ({
       url: `${base}/blog/${p.slug}`,
       lastModified: new Date(p.updated || p.date),

@@ -23,6 +23,17 @@ export const metadata: Metadata = {
     google: 'aCYcLKl71uLjLMAXbcley3a7LDoWuwomYHwn1ecxetE'
   },
   alternates: { canonical: '/' },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+      'max-video-preview': -1
+    }
+  },
   icons: { icon: '/images/tuhin-portrait-office-dark.jpg' },
   openGraph: {
     title: 'Md. Tauhidul Islam Tuhin | AI-Driven Marketing Expert & Automation Specialist',
