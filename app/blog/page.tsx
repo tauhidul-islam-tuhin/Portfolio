@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 import { getAllPosts, formatDate } from '@/lib/blog';
+import BlogCover from '@/components/BlogCover';
 
 export const metadata: Metadata = {
   title: 'Blog — AI Marketing, Paid Ads & Automation Insights | Md. Tauhidul Islam Tuhin',
@@ -92,13 +93,8 @@ export default function BlogPage() {
           {featured && (
             <a href={`/blog/${featured.slug}`} className="group block overflow-hidden rounded-3xl border border-white/10 bg-white/[0.03] transition hover:border-blue-500/40 hover:bg-white/[0.05]">
               <div className="grid md:grid-cols-2">
-                <div className={`relative min-h-64 bg-gradient-to-br ${coverGradient(featured.category)} p-8 flex flex-col justify-between overflow-hidden`}>
-                  <div className="absolute -right-10 -top-10 h-48 w-48 rounded-full bg-white/15 blur-2xl" />
-                  <div className="absolute -left-8 bottom-0 h-32 w-32 rounded-full bg-black/20 blur-xl" />
-                  <span className="relative w-fit rounded-full bg-black/30 px-3 py-1 text-xs font-bold uppercase tracking-wider text-white backdrop-blur">
-                    Latest · {featured.category}
-                  </span>
-                  <span className="relative font-mono text-sm text-white/80">{formatDate(featured.date)} · {featured.readingMinutes} min read</span>
+                <div className="relative min-h-64 overflow-hidden">
+                  <BlogCover category={featured.category} title={featured.title} large />
                 </div>
                 <div className="p-8 md:p-10 flex flex-col justify-center">
                   <h2 className="text-2xl md:text-3xl font-extrabold text-white leading-tight group-hover:text-blue-300 transition-colors">{featured.title}</h2>
@@ -116,9 +112,8 @@ export default function BlogPage() {
             <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {rest.map((post) => (
                 <a key={post.slug} href={`/blog/${post.slug}`} className="group flex flex-col overflow-hidden rounded-3xl border border-white/10 bg-white/[0.03] transition hover:-translate-y-1 hover:border-blue-500/40 hover:bg-white/[0.05]">
-                  <div className={`relative h-40 bg-gradient-to-br ${coverGradient(post.category)} p-5 flex items-start overflow-hidden`}>
-                    <div className="absolute -right-8 -top-8 h-32 w-32 rounded-full bg-white/15 blur-2xl" />
-                    <span className="relative rounded-full bg-black/30 px-3 py-1 text-xs font-bold uppercase tracking-wider text-white backdrop-blur">{post.category}</span>
+                  <div className="relative h-40 overflow-hidden">
+                    <BlogCover category={post.category} />
                   </div>
                   <div className="flex flex-1 flex-col p-6">
                     <span className="font-mono text-xs text-slate-500">{formatDate(post.date)} · {post.readingMinutes} min read</span>
