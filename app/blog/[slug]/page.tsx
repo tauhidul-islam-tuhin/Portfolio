@@ -118,7 +118,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
           </div>
 
           <div className="relative mt-10 h-56 md:h-72 overflow-hidden rounded-3xl">
-            <BlogCover category={post.category} title={post.title} large />
+            <BlogCover category={post.category} title={post.title} cover={post.cover} large />
           </div>
 
           <div className="mt-4">
