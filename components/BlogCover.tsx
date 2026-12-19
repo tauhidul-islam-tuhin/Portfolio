@@ -18,7 +18,8 @@ const LABELS: Record<string, string> = {
   'Marketing': 'GROWTH'
 };
 
-export default function BlogCover({ category, title, large = false }: { category: string; title?: string; large?: boolean }) {
+export default function BlogCover({ category, title, large = false, cover }: { category: string; title?: string; large?: boolean; cover?: string }) {
+  if (cover) return <img src={cover} alt={title || category} className="absolute inset-0 h-full w-full object-cover" />;
   const label = LABELS[category] || category.toUpperCase();
   return (
     <div className={`absolute inset-0 overflow-hidden bg-gradient-to-br ${GRADIENTS[category] || GRADIENTS['Marketing']}`}>
