@@ -35,7 +35,7 @@ export function ProofStrip() {
 }
 
 export function LatestBlog() {
-  const posts = getAllPosts().slice(0, 3);
+  const posts = getAllPosts().slice(0, 4);
   if (!posts.length) return null;
   return (
     <section className="relative py-20">
@@ -49,13 +49,13 @@ export function LatestBlog() {
             All articles <ArrowRight className="h-4 w-4" />
           </Link>
         </div>
-        <div className="grid gap-6 md:grid-cols-3">
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {posts.map((post) => (
             <Link key={post.slug} href={`/blog/${post.slug}`} className="group overflow-hidden rounded-3xl border border-border/60 bg-card/60 transition hover:-translate-y-1 hover:border-amber-500/50">
-              <BlogCover category={post.category} title={post.title} cover={post.cover} />
-              <div className="p-6">
+              <div className="h-32 overflow-hidden [&>*]:h-full [&>*]:w-full"><BlogCover category={post.category} title={post.title} cover={post.cover} /></div>
+              <div className="p-4">
                 <p className="text-xs uppercase tracking-wider text-muted-foreground">{post.category} · {formatDate(post.date)} · {post.readingMinutes} min read</p>
-                <h3 className="mt-2 text-lg font-bold leading-snug group-hover:text-amber-400">{post.title}</h3>
+                <h3 className="mt-2 text-base font-bold leading-snug group-hover:text-amber-400">{post.title}</h3>
                 <p className="mt-2 line-clamp-3 text-sm text-muted-foreground">{post.description}</p>
               </div>
             </Link>
