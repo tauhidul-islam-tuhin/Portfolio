@@ -354,6 +354,36 @@ export default async function ServiceDetailPage({
               ))}
             </div>
 
+            
+            {/* FAQ + schema */}
+            {(() => {
+              const faqs = [
+                { q: `What does your ${service.title} service include?`, a: service.description },
+                { q: `How fast can we start with ${service.title}?`, a: "After a free audit call, most projects start within 2-3 business days. I send a simple access guide, set up tracking first, then launch." },
+                { q: "How much does it cost?", a: "Pricing depends on scope and ad budget. Message me on WhatsApp with your website and goal for a clear quote before we start — no hidden fees." },
+                { q: "Do you work with international clients?", a: "Yes — most clients are in the US, UK, Australia and Europe. You get weekly written reports and can reach me on WhatsApp across time zones." },
+                { q: "How do you report results?", a: "Weekly plain-language reports: spend, results, what we tested, and next steps. You always know what your money is doing." },
+              ];
+              const schema = { "@context": "https://schema.org", "@graph": [
+                { "@type": "Service", name: service.title, description: service.description, provider: { "@type": "Person", name: "Md. Tauhidul Islam Tuhin", url: "https://www.tauhid.me" }, areaServed: "Worldwide", url: `https://www.tauhid.me/services/${service.slug}` },
+                { "@type": "FAQPage", mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) },
+              ]};
+              return (
+                <div className="mt-16">
+                  <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
+                  <h3 className="text-2xl sm:text-3xl font-bold text-white mb-6">{service.title} — FAQ</h3>
+                  <div className="space-y-4">
+                    {faqs.map((f) => (
+                      <details key={f.q} className="rounded-2xl border border-border/60 bg-card/60 p-6 open:border-amber-500/50">
+                        <summary className="cursor-pointer list-none font-bold text-white marker:hidden">{f.q}</summary>
+                        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{f.a}</p>
+                      </details>
+                    ))}
+                  </div>
+                </div>
+              );
+            })()}
+
             {/* Bottom CTA */}
             <div className="mt-16 rounded-2xl bg-gradient-to-r from-primary/15 via-card to-amber-500/10 border border-primary/30 p-8 sm:p-10 text-center">
               <h4 className="text-2xl sm:text-3xl font-bold text-white mb-3">
