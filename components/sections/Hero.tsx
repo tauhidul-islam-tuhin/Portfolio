@@ -115,7 +115,7 @@ export default function Hero() {
               <div className="relative rounded-2xl overflow-hidden border border-white/10 bg-card/60 backdrop-blur-sm shadow-2xl">
 
                 <img
-                  src="/images/tuhin-portrait-office-dark.jpg"
+                  src="/images/tuhin-hero-navy.webp"
                   alt="Md. Tauhidul Islam Tuhin"
                   className="w-full h-auto object-cover aspect-[4/5]"
                 />
