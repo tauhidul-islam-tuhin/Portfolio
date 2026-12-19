@@ -4,7 +4,7 @@ import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 import BlogContent from '@/components/BlogContent';
 import BlogCover from '@/components/BlogCover';
-import { getAllPosts, getPostBySlug, formatDate } from '@/lib/blog';
+import { getAllPosts, getPostBySlug, formatDate, extractFaqs } from '@/lib/blog';
 
 export function generateStaticParams() {
   return getAllPosts().map((p) => ({ slug: p.slug }));
@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     title: `${post.title} | Md. Tauhidul Islam Tuhin`,
     description: post.description,
     keywords: post.keywords,
-    authors: [{ name: 'Md. Tauhidul Islam Tuhin', url: 'https://www.tauhid.me' }],
+    authors: [{ name: 'Md. Tauhidul Islam Tuhin', url: 'https://www.tauhid.me/about' }],
     alternates: { canonical: `/blog/${post.slug}` },
     openGraph: {
       title: post.title,
@@ -66,7 +66,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
     description: post.description,
     datePublished: post.date,
     dateModified: post.updated || post.date,
-    author: { '@type': 'Person', name: 'Md. Tauhidul Islam Tuhin', url: 'https://www.tauhid.me' },
+    author: { '@type': 'Person', name: 'Md. Tauhidul Islam Tuhin', url: 'https://www.tauhid.me/about' },
     publisher: { '@type': 'Person', name: 'Md. Tauhidul Islam Tuhin', url: 'https://www.tauhid.me' },
     mainEntityOfPage: { '@type': 'WebPage', '@id': url },
     keywords: post.keywords.join(', '),
@@ -83,10 +83,27 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
     ]
   };
 
+  const faqs = extractFaqs(post.content);
+  const faqLd =
+    faqs.length > 0
+      ? {
+          '@context': 'https://schema.org',
+          '@type': 'FAQPage',
+          mainEntity: faqs.map((f) => ({
+            '@type': 'Question',
+            name: f.question,
+            acceptedAnswer: { '@type': 'Answer', text: f.answer }
+          }))
+        }
+      : null;
+
   return (
     <main className="min-h-screen bg-[#030712]">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }} />
+      {faqLd && (
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />
+      )}
       <Navbar />
 
       <article className="relative px-6 pt-36 pb-20">
@@ -111,7 +128,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
           <div className="mt-8 flex flex-wrap items-center gap-4 border-y border-white/10 py-5">
             <img src="/images/tuhin-portrait-office-dark.jpg" alt="Md. Tauhidul Islam Tuhin" className="h-12 w-12 rounded-full object-cover ring-2 ring-blue-500/40" />
             <div>
-              <p className="font-bold text-white">Md. Tauhidul Islam Tuhin</p>
+              <p className="font-bold text-white"><a href="/about" className="hover:text-blue-300">Md. Tauhidul Islam Tuhin</a></p>
               <p className="text-sm text-slate-500">AI-Driven Marketing Expert &amp; Operations Manager</p>
             </div>
             <span className="ml-auto font-mono text-sm text-slate-500">{formatDate(post.date)} · {post.readingMinutes} min read</span>
