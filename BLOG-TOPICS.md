@@ -7,3 +7,5 @@ Google Ads, Automation, Tracking & Analytics, SEO, Marketing.
 | Date | Slug | Topic |
 | --- | --- | --- |
 | 2026-12-17 | how-ai-makes-marketing-smoother | 7 practical AI workflows for paid ads teams (copy, briefs, monitoring, client updates, research, funnel checks, reporting) |
+| 2026-12-18 | meta-ads-creative-testing-guide | Meta Ads creative testing system: angle-based tests, fair evaluation, reading results, scaling winners and handling creative fatigue |
+| 2026-12-19 | google-ads-search-intent-guide | Google Ads search intent: grouping keywords by intent, matching ad copy and landing pages, search terms review and intent-based measurement |
