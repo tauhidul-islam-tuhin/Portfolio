@@ -1,5 +1,5 @@
 ---
-title: Google Ads Search Intent: How to Match Keywords, Ads and Landing Pages That Convert
+title: Google Ads Search Intent: Keywords to Conversions
 slug: google-ads-search-intent-guide
 description: Google Ads search intent decides whether clicks become customers. Learn how to match keywords, ad copy and landing pages so every click has a clear next step.
 date: 2026-12-19
@@ -12,7 +12,9 @@ Google Ads search intent is the difference between paying for curious clicks and
 
 The good news is that search intent is not guesswork. It is visible in the words people type, and you can build your whole campaign structure around it: the keywords you group together, the promise your ad makes, and the page the click lands on. This guide shows a practical way to do that inside structured [Google Ads management](/services/google-ads-management), without needing a huge budget or complicated tools.
 
-## What Search Intent Actually Means
+For the official definitions behind this guide, see [Google Ads Help](https://support.google.com/google-ads) and Google's [keyword matching options documentation](https://support.google.com/google-ads/answer/7478529).
+
+## Google Ads Search Intent: What It Actually Means
 
 Search intent is simply what the searcher is trying to get done. In paid search, most queries fall into a few practical groups:
 

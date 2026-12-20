@@ -1,5 +1,5 @@
 ---
-title: Meta Ads Creative Testing: How to Find Winning Ads Without Burning Your Budget
+title: Meta Ads Creative Testing: Find Winning Ads
 slug: meta-ads-creative-testing-guide
 description: Learn a practical Meta Ads creative testing system to find winning ads faster, control budget waste, read results clearly and scale what actually works.
 date: 2026-12-18
@@ -12,7 +12,9 @@ Meta Ads creative testing is where most campaigns are quietly won or lost. Targe
 
 The good news is that finding winning ads does not require a huge budget or endless guessing. It requires a system: test a small number of clear ideas, give each one a fair chance, read the results honestly, and then put more budget behind what people actually respond to. This guide walks through that system step by step, the same practical approach behind structured [Meta Ads campaigns](/services/meta-ads-campaigns).
 
-## Why Creative Testing Matters More Than Ever
+Meta documents the delivery system behind these tests in the [Meta Business Help Centre](https://www.facebook.com/business/help) and its [advertising objectives guide](https://www.facebook.com/business/ads).
+
+## Meta Ads Creative Testing: Why It Matters
 
 Meta's delivery system is very good at finding people who are likely to act. What it cannot do is invent a message those people care about. That part is still your job.
 
