@@ -48,13 +48,14 @@ export default function BlogPage() {
     '@type': 'Blog',
     name: 'tauhid.me Blog — AI Marketing Insights',
     url: 'https://www.tauhid.me/blog',
-    author: { '@type': 'Person', name: 'Md. Tauhidul Islam Tuhin', url: 'https://www.tauhid.me' },
+    author: { '@type': 'Person', name: 'Md. Tauhidul Islam Tuhin', url: 'https://www.tauhid.me/about', sameAs: ['https://www.facebook.com/mdtauhidulislamtuhinn', 'https://www.linkedin.com/in/mdtauhidulislamtuhin/'] },
     blogPost: posts.map((p) => ({
       '@type': 'BlogPosting',
       headline: p.title,
       url: `https://www.tauhid.me/blog/${p.slug}`,
       datePublished: p.date,
-      description: p.description
+      description: p.description,
+      image: `https://www.tauhid.me${p.cover || '/images/tuhin-portrait-office-dark.jpg'}`
     }))
   };
 
@@ -97,10 +98,11 @@ export default function BlogPage() {
                   <BlogCover category={featured.category} title={featured.title} cover={featured.cover} large eager />
                 </div>
                 <div className="p-8 md:p-10 flex flex-col justify-center">
+                  <span className="mb-3 inline-flex w-fit rounded-full bg-blue-500/15 px-3 py-1 text-xs font-bold uppercase tracking-widest text-blue-300">{featured.category} · {featured.readingMinutes} min read</span>
                   <h2 className="text-2xl md:text-3xl font-extrabold text-white leading-tight group-hover:text-blue-300 transition-colors">{featured.title}</h2>
                   <p className="mt-4 text-slate-400 leading-relaxed">{featured.description}</p>
                   <span className="mt-6 inline-flex items-center gap-2 font-bold text-blue-400">
-                    Read article
+                    Read the full guide
                     <span className="transition-transform group-hover:translate-x-1">→</span>
                   </span>
                 </div>
