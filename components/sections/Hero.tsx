@@ -3,7 +3,7 @@ import React from "react";
 import { motion, useInView, animate } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, BarChart3, TrendingUp, Users, Target } from "lucide-react";
-const heroBg = "/images/hero-bg-marketing.jpg";
+const heroBg = "/images/hero-bg-marketing.webp";
 
 
 function AnimatedValue({ value }: { value: string }) {
@@ -37,9 +37,13 @@ export default function Hero() {
     <section className="relative min-h-[100dvh] flex items-center pt-20 pb-16 overflow-hidden">
       {/* Background Image with Overlay */}
       <div className="absolute inset-0 z-0">
-        <img 
-          src={heroBg} 
-          alt="Digital Marketing War Room" 
+        <img
+          src={heroBg}
+          alt=""
+          aria-hidden="true"
+          width={1280}
+          height={720}
+          decoding="async"
           className="w-full h-full object-cover opacity-30 mix-blend-luminosity"
         />
         <div className="absolute inset-0 bg-gradient-to-b from-background/90 via-background/80 to-background"></div>
@@ -57,7 +61,7 @@ export default function Hero() {
               transition={{ duration: 0.5 }}
               className="mb-6 flex justify-center lg:justify-start"
             >
-              <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary text-sm font-medium tracking-wide">
+              <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs sm:text-sm font-medium tracking-wide text-center">
                 <span className="relative flex h-2 w-2">
                   <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
                   <span className="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
@@ -117,13 +121,17 @@ export default function Hero() {
                 <img
                   src="/images/tuhin-hero-navy.webp"
                   alt="Md. Tauhidul Islam Tuhin"
+                  width={800}
+                  height={1066}
+                  fetchPriority="high"
+                  decoding="async"
                   className="w-full h-auto object-cover aspect-[4/5]"
                 />
               </div>
               <motion.div
                 animate={{ y: [0, -10, 0] }}
                 transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-                className="absolute -left-4 sm:-left-10 top-8 rounded-xl border border-white/10 bg-card/90 backdrop-blur px-4 py-3 shadow-2xl"
+                className="absolute -left-2 sm:-left-10 top-8 rounded-xl border border-white/10 bg-card/90 backdrop-blur px-4 py-3 shadow-2xl"
               >
                 <p className="text-xs uppercase tracking-wider text-muted-foreground">Google Ads ROAS</p>
                 <p className="text-xl font-bold text-emerald-400">4,513%</p>
@@ -131,7 +139,7 @@ export default function Hero() {
               <motion.div
                 animate={{ y: [0, 10, 0] }}
                 transition={{ duration: 5, repeat: Infinity, ease: "easeInOut", delay: 1 }}
-                className="absolute -right-4 sm:-right-10 bottom-10 rounded-xl border border-white/10 bg-card/90 backdrop-blur px-4 py-3 shadow-2xl"
+                className="absolute -right-2 sm:-right-10 bottom-10 rounded-xl border border-white/10 bg-card/90 backdrop-blur px-4 py-3 shadow-2xl"
               >
                 <p className="text-xs uppercase tracking-wider text-muted-foreground">Meta Purchases</p>
                 <p className="text-xl font-bold text-amber-400">2,414</p>
