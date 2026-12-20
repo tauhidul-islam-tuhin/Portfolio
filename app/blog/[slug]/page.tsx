@@ -126,7 +126,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
           <p className="mt-5 text-lg text-slate-400 leading-relaxed">{post.description}</p>
 
           <div className="mt-8 flex flex-wrap items-center gap-4 border-y border-white/10 py-5">
-            <img src="/images/tuhin-portrait-office-dark.jpg" alt="Md. Tauhidul Islam Tuhin" className="h-12 w-12 rounded-full object-cover ring-2 ring-blue-500/40" />
+            <img src="/images/tuhin-avatar.webp" alt="Md. Tauhidul Islam Tuhin" width={192} height={256} loading="lazy" decoding="async" className="h-12 w-12 rounded-full object-cover ring-2 ring-blue-500/40" />
             <div>
               <p className="font-bold text-white"><a href="/about" className="hover:text-blue-300">Md. Tauhidul Islam Tuhin</a></p>
               <p className="text-sm text-slate-500">AI-Driven Marketing Expert &amp; Operations Manager</p>
@@ -135,7 +135,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
           </div>
 
           <div className="relative mt-10 h-56 md:h-72 overflow-hidden rounded-3xl">
-            <BlogCover category={post.category} title={post.title} cover={post.cover} large />
+            <BlogCover category={post.category} title={post.title} cover={post.cover} large eager />
           </div>
 
           <div className="mt-4">
