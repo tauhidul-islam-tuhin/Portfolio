@@ -1,7 +1,8 @@
 ---
-title: Google Ads Search Intent: Keywords to Conversions
+title: Google Ads Search Intent: Turn Clicks Into Sales
 slug: google-ads-search-intent-guide
-description: Google Ads search intent decides whether clicks become customers. Learn how to match keywords, ad copy and landing pages so every click has a clear next step.
+description: Google Ads search intent decides if clicks become customers. Match keywords, ad copy and landing pages to convert more — step-by-step guide. Read now.
+updated: 2026-12-20
 date: 2026-12-19
 keywords: Google Ads search intent, Google Ads keywords, search ad copy, landing page conversion, Google Ads optimization
 cover: /images/blog/google-ads-search-intent-guide.webp
