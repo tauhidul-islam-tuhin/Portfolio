@@ -124,6 +124,20 @@ export function HomeSchema() {
         sameAs: ["https://www.facebook.com/mdtauhidulislamtuhinn", "https://www.linkedin.com/in/mdtauhidulislamtuhin/", "https://maps.app.goo.gl/zSZntDwCBsDPUmBFA"],
       },
       {
+        "@type": "WebSite",
+        "@id": "https://www.tauhid.me/#website",
+        name: "tauhid.me",
+        alternateName: "Md. Tauhidul Islam Tuhin",
+        url: "https://www.tauhid.me",
+        publisher: { "@id": "https://www.tauhid.me/#person" },
+        inLanguage: "en",
+      },
+      {
+        "@type": "SiteNavigationElement",
+        name: ["Blog", "Meta Ads Campaigns", "Google Ads Management", "About", "Contact"],
+        url: ["https://www.tauhid.me/blog", "https://www.tauhid.me/services/meta-ads-campaigns", "https://www.tauhid.me/services/google-ads-management", "https://www.tauhid.me/about", "https://www.tauhid.me/contact"],
+      },
+      {
         "@type": "FAQPage",
         mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
       },
