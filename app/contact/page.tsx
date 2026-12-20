@@ -33,7 +33,8 @@ export default function ContactPage() {
       name: 'Md. Tauhidul Islam Tuhin',
       email: 'tauhidadexpert@gmail.com',
       telephone: '+8801791997966',
-      address: { '@type': 'PostalAddress', addressCountry: 'BD' }
+      address: { '@type': 'PostalAddress', addressCountry: 'BD' },
+      sameAs: ['https://www.facebook.com/mdtauhidulislamtuhinn', 'https://www.linkedin.com/in/mdtauhidulislamtuhin/', 'https://maps.app.goo.gl/zSZntDwCBsDPUmBFA']
     }
   };
 
@@ -63,6 +64,21 @@ export default function ContactPage() {
             <p className="text-sm font-bold uppercase tracking-widest text-blue-300">WhatsApp</p>
             <p className="mt-2 font-bold text-white">+880 1791-997966</p>
             <p className="mt-1 text-sm text-slate-400">Fastest way to reach me for a quick question.</p>
+          </a>
+        </div>
+
+        <div className="grid gap-4 sm:grid-cols-3">
+          <a href="https://www.facebook.com/mdtauhidulislamtuhinn" target="_blank" rel="me noopener noreferrer" className="block rounded-3xl border border-white/10 bg-white/[0.03] p-6 transition hover:border-blue-500/40">
+            <p className="text-sm font-bold uppercase tracking-widest text-blue-300">Facebook</p>
+            <p className="mt-2 font-bold text-white">Md. Tauhidul Islam Tuhin</p>
+          </a>
+          <a href="https://www.linkedin.com/in/mdtauhidulislamtuhin/" target="_blank" rel="me noopener noreferrer" className="block rounded-3xl border border-white/10 bg-white/[0.03] p-6 transition hover:border-blue-500/40">
+            <p className="text-sm font-bold uppercase tracking-widest text-blue-300">LinkedIn</p>
+            <p className="mt-2 font-bold text-white">Md. Tauhidul Islam Tuhin</p>
+          </a>
+          <a href="https://maps.app.goo.gl/zSZntDwCBsDPUmBFA" target="_blank" rel="noopener noreferrer" className="block rounded-3xl border border-white/10 bg-white/[0.03] p-6 transition hover:border-blue-500/40">
+            <p className="text-sm font-bold uppercase tracking-widest text-blue-300">Google Maps</p>
+            <p className="mt-2 font-bold text-white">Find me on Google Maps</p>
           </a>
         </div>
 
