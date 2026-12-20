@@ -76,7 +76,7 @@ export default async function ServicePortfolioPage({
                 <Sparkles className="w-4 h-4" />
                 Full Visual Portfolio
               </div>
-              <h1 className="text-5xl sm:text-6xl xl:text-7xl font-extrabold text-white tracking-tight leading-[1.04] mb-6">
+              <h1 className="text-4xl sm:text-6xl break-words xl:text-7xl font-extrabold text-white tracking-tight leading-[1.04] mb-6">
                 {service.title}
                 <span className="block bg-gradient-to-r from-primary via-blue-400 to-amber-400 bg-clip-text text-transparent">
                   Results Gallery
