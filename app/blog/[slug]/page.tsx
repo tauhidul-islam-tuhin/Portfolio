@@ -66,7 +66,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
     description: post.description,
     datePublished: post.date,
     dateModified: post.updated || post.date,
-    author: { '@type': 'Person', name: 'Md. Tauhidul Islam Tuhin', url: 'https://www.tauhid.me/about' },
+    author: { '@type': 'Person', name: 'Md. Tauhidul Islam Tuhin', url: 'https://www.tauhid.me/about', sameAs: ['https://www.facebook.com/mdtauhidulislamtuhinn', 'https://www.linkedin.com/in/mdtauhidulislamtuhin/', 'https://maps.app.goo.gl/zSZntDwCBsDPUmBFA'] },
     publisher: { '@type': 'Person', name: 'Md. Tauhidul Islam Tuhin', url: 'https://www.tauhid.me' },
     mainEntityOfPage: { '@type': 'WebPage', '@id': url },
     keywords: post.keywords.join(', '),
