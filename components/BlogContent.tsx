@@ -42,6 +42,25 @@ function slugify(text: string): string {
 export default function BlogContent({ content }: { content: string }) {
   const lines = content.split('\n');
   const blocks: React.ReactNode[] = [];
+  const toc = lines
+    .map((l) => l.trim().match(/^##\s+(.*)$/)?.[1])
+    .filter((t): t is string => Boolean(t))
+    .filter((t) => !/^(faq|frequently asked questions)$/i.test(t.trim()));
+  if (toc.length >= 3) {
+    blocks.push(
+      <nav key="toc" aria-label="Table of contents" className="my-8 rounded-3xl border border-white/10 bg-white/[0.03] p-6">
+        <p className="text-sm font-bold uppercase tracking-widest text-blue-300">In this guide</p>
+        <ol className="mt-4 space-y-2.5">
+          {toc.map((t, idx) => (
+            <li key={idx} className="flex gap-3 text-slate-300">
+              <span className="font-mono text-sm font-bold text-blue-400">{idx + 1}.</span>
+              <a href={`#${slugify(t)}`} className="min-h-[44px] leading-relaxed hover:text-blue-300 md:min-h-0">{renderInline(t, `toc-${idx}`)}</a>
+            </li>
+          ))}
+        </ol>
+      </nav>
+    );
+  }
   let i = 0;
   let key = 0;
   while (i < lines.length) {
@@ -58,6 +77,47 @@ export default function BlogContent({ content }: { content: string }) {
       else blocks.push(<h4 key={key++} id={id} className="text-lg font-bold text-white mt-6 mb-2 scroll-mt-28">{renderInline(text, `h${key}`)}</h4>);
       i++; continue;
     }
+    const image = line.match(/^!\[([^\]]*)\]\(([^)]+)\)$/);
+    if (image) {
+      blocks.push(
+        <figure key={key++} className="my-8">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={image[2]} alt={image[1]} width={1600} height={900} loading="lazy" decoding="async" className="h-auto w-full rounded-3xl border border-white/10 object-cover" />
+          {image[1] && <figcaption className="mt-3 text-center text-sm text-slate-500">{image[1]}</figcaption>}
+        </figure>
+      );
+      i++; continue;
+    }
+    if (line.startsWith('|') && i + 1 < lines.length && /^\|?[\s:|-]+\|?$/.test(lines[i + 1].trim()) && lines[i + 1].includes('-')) {
+      const splitRow = (r: string) => r.trim().replace(/^\||\|$/g, '').split('|').map((c) => c.trim());
+      const header = splitRow(line);
+      i += 2;
+      const rows: string[][] = [];
+      while (i < lines.length && lines[i].trim().startsWith('|')) { rows.push(splitRow(lines[i])); i++; }
+      blocks.push(
+        <div key={key++} className="my-8 overflow-x-auto rounded-3xl border border-white/10">
+          <table className="w-full min-w-[560px] border-collapse text-left text-[0.95rem]">
+            <thead>
+              <tr className="bg-blue-600/15">
+                {header.map((h, idx) => (
+                  <th key={idx} className="border-b border-white/10 px-4 py-3 font-bold text-white">{renderInline(h, `th${key}-${idx}`)}</th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {rows.map((row, r) => (
+                <tr key={r} className={r % 2 ? 'bg-white/[0.02]' : ''}>
+                  {row.map((cell, c) => (
+                    <td key={c} className="border-b border-white/5 px-4 py-3 align-top leading-relaxed text-slate-300">{renderInline(cell, `td${key}-${r}-${c}`)}</td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      );
+      continue;
+    }
     if (line.startsWith('> ')) {
       const quote: string[] = [];
       while (i < lines.length && lines[i].trim().startsWith('> ')) { quote.push(lines[i].trim().slice(2)); i++; }
@@ -71,8 +131,12 @@ export default function BlogContent({ content }: { content: string }) {
         <ul key={key++} className="space-y-2.5 my-5">
           {items.map((item, idx) => (
             <li key={idx} className="flex gap-3 text-slate-300 leading-relaxed">
-              <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-blue-400" />
-              <span>{renderInline(item, `li${key}-${idx}`)}</span>
+              {/^\[[ xX]\]\s+/.test(item) ? (
+                <span aria-hidden className="mt-1 flex h-5 w-5 shrink-0 items-center justify-center rounded-md border border-blue-500/50 bg-blue-500/10 text-xs font-black text-blue-300">{/^\[[xX]\]/.test(item) ? '✓' : ''}</span>
+              ) : (
+                <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-blue-400" />
+              )}
+              <span>{renderInline(item.replace(/^\[[ xX]\]\s+/, ''), `li${key}-${idx}`)}</span>
             </li>
           ))}
         </ul>
@@ -96,7 +160,7 @@ export default function BlogContent({ content }: { content: string }) {
     }
     const para: string[] = [line];
     i++;
-    while (i < lines.length && lines[i].trim() && !/^(#{2,4}\s|[-*]\s|\d+\.\s|> )/.test(lines[i].trim()) && lines[i].trim() !== '---') {
+    while (i < lines.length && lines[i].trim() && !/^(#{2,4}\s|[-*]\s|\d+\.\s|> |!\[|\|)/.test(lines[i].trim()) && lines[i].trim() !== '---') {
       para.push(lines[i].trim()); i++;
     }
     blocks.push(<p key={key++} className="text-slate-300 leading-[1.85] my-5 text-[1.05rem]">{renderInline(para.join(' '), `p${key}`)}</p>);
