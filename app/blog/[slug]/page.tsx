@@ -16,7 +16,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (!post) return {};
   const url = `https://www.tauhid.me/blog/${post.slug}`;
   return {
-    title: `${post.title} | Md. Tauhidul Islam Tuhin`,
+    title: `${post.title} | tauhid.me`,
     description: post.description,
     keywords: post.keywords,
     authors: [{ name: 'Md. Tauhidul Islam Tuhin', url: 'https://www.tauhid.me/about' }],
@@ -31,7 +31,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       modifiedTime: post.updated || post.date,
       authors: ['Md. Tauhidul Islam Tuhin'],
       tags: post.keywords,
-      images: [{ url: post.cover || '/images/tuhin-portrait-office-dark.jpg', alt: post.title }]
+      images: [{ url: post.cover || '/images/tuhin-portrait-office-dark.jpg', width: 1600, height: 900, alt: post.title }]
     },
     twitter: {
       card: 'summary_large_image',
@@ -61,17 +61,18 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
 
   const articleLd = {
     '@context': 'https://schema.org',
-    '@type': 'Article',
+    '@type': 'BlogPosting',
     headline: post.title,
     description: post.description,
     datePublished: post.date,
     dateModified: post.updated || post.date,
     author: { '@type': 'Person', name: 'Md. Tauhidul Islam Tuhin', url: 'https://www.tauhid.me/about', sameAs: ['https://www.facebook.com/mdtauhidulislamtuhinn', 'https://www.linkedin.com/in/mdtauhidulislamtuhin/', 'https://maps.app.goo.gl/zSZntDwCBsDPUmBFA'] },
-    publisher: { '@type': 'Person', name: 'Md. Tauhidul Islam Tuhin', url: 'https://www.tauhid.me' },
+    publisher: { '@type': 'Person', name: 'Md. Tauhidul Islam Tuhin', url: 'https://www.tauhid.me', image: 'https://www.tauhid.me/images/tuhin-avatar.webp' },
+    inLanguage: 'en',
     mainEntityOfPage: { '@type': 'WebPage', '@id': url },
     keywords: post.keywords.join(', '),
     articleSection: post.category,
-    image: `https://www.tauhid.me${post.cover || '/images/tuhin-portrait-office-dark.jpg'}`
+    image: [{ '@type': 'ImageObject', url: `https://www.tauhid.me${post.cover || '/images/tuhin-portrait-office-dark.jpg'}`, width: 1600, height: 900, caption: post.title }]
   };
   const breadcrumbLd = {
     '@context': 'https://schema.org',
