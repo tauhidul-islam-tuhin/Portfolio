@@ -105,7 +105,7 @@ export default async function ServiceDetailPage({
                   </span>
                 </div>
 
-                <h1 className="text-5xl sm:text-6xl xl:text-7xl font-extrabold text-white tracking-tight leading-[1.05] mb-5">
+                <h1 className="text-4xl sm:text-6xl break-words xl:text-7xl font-extrabold text-white tracking-tight leading-[1.05] mb-5">
                   {service.title}
                 </h1>
                 <p className="text-xl sm:text-2xl text-blue-300/90 font-semibold mb-6 leading-snug">
