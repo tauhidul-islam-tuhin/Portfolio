@@ -105,7 +105,7 @@ export function HomeSchema() {
         image: "https://www.tauhid.me/images/tuhin-portrait-office-dark.jpg",
         jobTitle: "AI-Driven Marketing Expert & Automation Specialist",
         email: "tauhidadexpert@gmail.com",
-        sameAs: ["https://www.linkedin.com/in/tauhidul-islam-tuhin"],
+        sameAs: ["https://www.facebook.com/mdtauhidulislamtuhinn", "https://www.linkedin.com/in/mdtauhidulislamtuhin/", "https://maps.app.goo.gl/zSZntDwCBsDPUmBFA"],
         knowsAbout: ["Google Ads", "Meta Ads", "Server-Side Tracking", "Marketing Automation", "AI Marketing"],
       },
       {
@@ -116,6 +116,12 @@ export function HomeSchema() {
         founder: { "@id": "https://www.tauhid.me/#person" },
         areaServed: "Worldwide",
         priceRange: "$$",
+        telephone: "+8801791997966",
+        email: "tauhidadexpert@gmail.com",
+        address: { "@type": "PostalAddress", addressCountry: "BD" },
+        geo: { "@type": "GeoCoordinates", latitude: 23.7788761, longitude: 90.4047181 },
+        hasMap: "https://maps.app.goo.gl/zSZntDwCBsDPUmBFA",
+        sameAs: ["https://www.facebook.com/mdtauhidulislamtuhinn", "https://www.linkedin.com/in/mdtauhidulislamtuhin/", "https://maps.app.goo.gl/zSZntDwCBsDPUmBFA"],
       },
       {
         "@type": "FAQPage",
