@@ -64,7 +64,7 @@ export default function Navbar() {
 
           {/* Mobile Menu Toggle */}
           <button
-            className="md:hidden text-muted-foreground hover:text-white"
+            className="md:hidden flex h-11 w-11 items-center justify-center -mr-2 text-muted-foreground hover:text-white"
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
             aria-label="Toggle menu"
           >
@@ -80,7 +80,7 @@ export default function Navbar() {
             <a
               key={link.name}
               href={link.href}
-              className="text-sm font-medium text-muted-foreground hover:text-white transition-colors p-2 rounded-md hover:bg-muted"
+              className="flex min-h-[44px] items-center text-base font-medium text-muted-foreground hover:text-white transition-colors px-3 py-3 rounded-md hover:bg-muted"
               onClick={() => setIsMobileMenuOpen(false)}
             >
               {link.name}
