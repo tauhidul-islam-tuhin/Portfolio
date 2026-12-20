@@ -59,6 +59,9 @@ export default function Footer() {
           <div className="flex items-center gap-4 text-sm text-muted-foreground">
             <a href="mailto:tauhidadexpert@gmail.com" className="hover:text-white transition-colors">tauhidadexpert@gmail.com</a>
             <a href="https://wa.me/8801791997966" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">WhatsApp</a>
+            <a href="https://www.facebook.com/mdtauhidulislamtuhinn" target="_blank" rel="me noopener noreferrer" className="hover:text-white transition-colors">Facebook</a>
+            <a href="https://www.linkedin.com/in/mdtauhidulislamtuhin/" target="_blank" rel="me noopener noreferrer" className="hover:text-white transition-colors">LinkedIn</a>
+            <a href="https://maps.app.goo.gl/zSZntDwCBsDPUmBFA" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">Google Maps</a>
           </div>
         </div>
       </div>
