@@ -36,6 +36,7 @@ export default function AboutPage() {
     email: 'tauhidadexpert@gmail.com',
     telephone: '+8801791997966',
     address: { '@type': 'PostalAddress', addressCountry: 'BD' },
+    sameAs: ['https://www.facebook.com/mdtauhidulislamtuhinn', 'https://www.linkedin.com/in/mdtauhidulislamtuhin/', 'https://maps.app.goo.gl/zSZntDwCBsDPUmBFA'],
     knowsAbout: ['Meta Ads', 'Google Ads', 'TikTok Ads', 'Digital Marketing', 'Marketing Automation']
   };
 
@@ -99,7 +100,10 @@ export default function AboutPage() {
           <a href="https://wa.me/8801791997966" target="_blank" rel="noopener noreferrer">
             WhatsApp (+880 1791-997966)
           </a>
-          , or use the <a href="/contact">contact page</a>.
+          , or use the <a href="/contact">contact page</a>. You can also find me on 
+          <a href="https://www.facebook.com/mdtauhidulislamtuhinn" target="_blank" rel="me noopener noreferrer">Facebook</a>, 
+          <a href="https://www.linkedin.com/in/mdtauhidulislamtuhin/" target="_blank" rel="me noopener noreferrer">LinkedIn</a>, and 
+          <a href="https://maps.app.goo.gl/zSZntDwCBsDPUmBFA" target="_blank" rel="noopener noreferrer">Google Maps</a>.
         </p>
       </InfoPage>
     </>
