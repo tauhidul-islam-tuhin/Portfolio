@@ -34,11 +34,8 @@ export default function Navbar() {
     >
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between">
-          <a href="/" className="text-xl font-bold font-heading text-white tracking-tight flex items-center gap-2">
-            <div className="w-8 h-8 bg-primary rounded-md flex items-center justify-center">
-              <span className="text-white font-bold text-sm">ST</span>
-            </div>
-            Tauhid.M
+          <a href="/" aria-label="Tauhid.M home" className="flex items-center">
+            <img src="/images/tauhid-m-logo.webp" alt="Tauhid.M logo" width={640} height={411} className="h-11 w-auto rounded-lg" />
           </a>
 
           {/* Desktop Nav */}
