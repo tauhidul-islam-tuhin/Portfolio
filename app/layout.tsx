@@ -37,7 +37,7 @@ export const metadata: Metadata = {
       'max-video-preview': -1
     }
   },
-  icons: { icon: '/images/tuhin-portrait-office-dark.jpg' },
+  icons: { icon: '/images/tauhid-m-logo.webp', apple: '/images/tauhid-m-logo.webp' },
   openGraph: {
     title: 'Md. Tauhidul Islam Tuhin | AI-Driven Marketing Expert & Automation Specialist',
     description:
