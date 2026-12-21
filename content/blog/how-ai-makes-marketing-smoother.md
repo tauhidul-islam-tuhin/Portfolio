@@ -2,7 +2,7 @@
 title: 7 AI Marketing Workflows That Save Hours Weekly
 slug: how-ai-makes-marketing-smoother
 description: Steal 7 AI marketing workflows for Meta Ads, Google Ads, reporting and client updates — practical examples that save hours every single week. Read now.
-updated: 2026-12-20
+updated: 2026-12-21
 date: 2026-12-17
 keywords: AI marketing workflows, AI for Meta Ads, AI for Google Ads, marketing automation, AI ads operations
 cover: /images/blog/how-ai-makes-marketing-smoother.webp
@@ -123,4 +123,4 @@ Give it examples of your best work, your audience, and clear constraints every t
 
 Marketing gets smoother when the boring parts stop depending on memory, mood and spare time. AI handles the watching, drafting and summarizing. You handle the thinking. Build that partnership workflow by workflow, and your campaigns will launch faster, your clients will hear from you sooner, and your team will finally spend its energy where it actually creates growth.
 
-If you want help setting up AI workflows for your ads operation, explore my [AI marketing automation service](/services/ai-marketing-automation) or [get in touch](/#contact) — I am happy to map the first workflow with you.
+If you want help setting up AI workflows for your ads operation, start with our practical guide on [how to use ChatGPT for digital marketing](/blog/chatgpt-for-digital-marketing), explore my [AI marketing automation service](/services/ai-marketing-automation) or [get in touch](/#contact) — I am happy to map the first workflow with you.
