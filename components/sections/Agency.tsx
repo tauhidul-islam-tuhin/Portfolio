@@ -25,6 +25,7 @@ export default function Agency() {
                 <Building2 className="w-4 h-4" />
                 Agency Infrastructure
               </div>
+              <img src="/images/tauhid-m-logo.webp" alt="Tauhid.M logo" width={640} height={411} loading="lazy" className="h-24 w-auto rounded-xl mb-6" />
               <h2 className="text-3xl md:text-5xl font-bold text-white mb-6">Tauhid.M</h2>
               <p className="text-lg text-muted-foreground mb-8 leading-relaxed">
                 While I personally architect the high-level strategies, I am backed by my 20+ person agency, <strong className="text-white font-semibold">Tauhid.M</strong>. We are a full-service digital marketing powerhouse equipped to handle massive scale.
