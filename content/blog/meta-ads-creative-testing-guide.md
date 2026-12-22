@@ -2,7 +2,7 @@
 title: Meta Ads Creative Testing: Find Winners Faster
 slug: meta-ads-creative-testing-guide
 description: Stop burning budget on random ads. Use this Meta Ads creative testing system to find winning ads faster, read results and scale what works. Read now.
-updated: 2026-12-20
+updated: 2026-12-22
 date: 2026-12-18
 keywords: Meta Ads creative testing, Facebook Ads testing, winning ad creative, Meta Ads optimization, creative fatigue
 cover: /images/blog/meta-ads-creative-testing-guide.webp
@@ -148,4 +148,4 @@ That is still useful information. It usually means the angle, the offer, or the 
 
 Meta Ads creative testing is not about finding one magic ad. It is about building a repeatable way to learn what your market responds to, then spending more behind the messages that earn it. Test clear angles, judge them fairly, scale winners patiently, and keep fresh creative ready before fatigue arrives.
 
-If you would like a testing system like this running in your own account, explore my [Meta Ads campaigns service](/services/meta-ads-campaigns) or [get in touch](/#contact) — I am happy to look at where your current creative process can get smoother.
+The same angle-first testing approach also works on short-form video; see our beginner guide on [how to run TikTok ads](/blog/how-to-run-tiktok-ads) for the native-creative version. If you would like a testing system like this running in your own account, explore my [Meta Ads campaigns service](/services/meta-ads-campaigns) or [get in touch](/#contact) — I am happy to look at where your current creative process can get smoother.
