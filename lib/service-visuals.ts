@@ -36,6 +36,22 @@ export const serviceVisuals: Record<string, ServiceVisual[]> = {
   ],
   "google-ads-management": [
     {
+      src: img("google-ads-roas-487-dec2026.jpg"),
+      type: "image",
+      badge: "Real Result Screenshot",
+      title: "487.47% ROAS — Google Ads",
+      caption:
+        "December 1–21, 2026: €2.03K cost generated 9.88K conversion value at €11.80 cost per conversion and 487.47% actual ROAS across 3 campaigns.",
+    },
+    {
+      src: img("google-ads-roas-3492-dec2026.jpg"),
+      type: "image",
+      badge: "Real Result Screenshot",
+      title: "3,492.34% ROAS — Google Ads",
+      caption:
+        "November 1 – December 17, 2026: 11.8K clicks, 136K conversion value and 1.44K conversions at 3,492.34% actual ROAS across 2 enabled campaigns (Dynamic Search and Performance Max).",
+    },
+    {
       src: img("google-ads-roas-517-dec2026.jpg"),
       type: "image",
       badge: "Real Result Screenshot",
@@ -78,6 +94,22 @@ export const serviceVisuals: Record<string, ServiceVisual[]> = {
     },
   ],
   "meta-ads-campaigns": [
+    {
+      src: img("meta-ads-roas-531-bravura.png"),
+      type: "image",
+      badge: "Real Result Screenshot",
+      title: "5.31x ROAS — $49,610 Sales from Meta Ads",
+      caption:
+        "BRAVURA Sales Phase-03: 223 website purchases, $49,610 purchase value at 5.31x ROAS ($9,333.98 spent, $41.86 cost per purchase), plus Retargeting at 4.76x ROAS with $13,817 value — both campaigns active and scaling.",
+    },
+    {
+      src: img("meta-ads-whatsapp-leads-847-dec2026.jpg"),
+      type: "image",
+      badge: "Real Result Screenshot",
+      title: "847 WhatsApp Conversations — Meta Ads",
+      caption:
+        "December 10–16, 2026: 641 messaging conversations started at $0.08 cost per result ($48.25 spent, 47,925 impressions, 28,703 reach) plus 206 conversations at $0.44 ($91.17 spent, 18,362 impressions) — both campaigns marked High performing.",
+    },
     {
       src: img("meta-ads-roas.jpg"),
       type: "image",
