@@ -5,6 +5,7 @@ import { getAllPosts, formatDate } from "@/lib/blog";
 import BlogCover from "@/components/BlogCover";
 
 const proof = [
+  { img: "/images/portfolio/meta-ads-roas-531-bravura.png", label: "Meta Ads · 5.31x ROAS · $49,610 Sales" },
   { img: "/images/portfolio/google-ads-roas-4513.jpg", label: "Google Ads · 4,513% ROAS" },
   { img: "/images/portfolio/shopping-pmax-roas-3905.jpg", label: "Performance Max · 3,905% ROAS" },
   { img: "/images/portfolio/google-ads-roas-3492-dec2026.jpg", label: "Google Ads · 3,492% ROAS" },
