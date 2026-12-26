@@ -7,9 +7,9 @@ export const viewport: Viewport = { width: 'device-width', initialScale: 1, view
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://www.tauhid.me'),
-  title: 'Md. Tauhidul Islam Tuhin | AI-Driven Marketing Expert & Automation Specialist',
+  title: 'AI-Driven Marketing & Automation Expert | Tauhidul Islam Tuhin',
   description:
-    'Official portfolio of Md. Tauhidul Islam Tuhin — AI-Driven Marketing Expert & Operations Manager with 6+ years experience in full-spectrum Digital Marketing, AI Workflows, Marketing Automation, Paid Ads, and Server-Side Tracking.',
+    'Scale with AI-driven marketing, Meta & Google Ads, automation and server-side tracking. 6+ years helping brands grow — get a free audit today.',
   keywords: [
     'Md. Tauhidul Islam Tuhin',
     'AI-Driven Marketing Expert',
@@ -39,9 +39,9 @@ export const metadata: Metadata = {
   },
   icons: { icon: '/images/tauhid-m-logo.webp', apple: '/images/tauhid-m-logo.webp' },
   openGraph: {
-    title: 'Md. Tauhidul Islam Tuhin | AI-Driven Marketing Expert & Automation Specialist',
+    title: 'AI-Driven Marketing & Automation Expert | Tauhidul Islam Tuhin',
     description:
-      'Scale your business with AI-Driven Marketing, Marketing Automation, Full-Funnel Paid Ads, and enterprise Server-Side Tracking.',
+      'Scale with AI-driven marketing, Meta & Google Ads, automation and server-side tracking. Get a free audit today.',
     url: 'https://www.tauhid.me',
     siteName: 'tauhid.me',
     type: 'website',
@@ -55,9 +55,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Md. Tauhidul Islam Tuhin | AI-Driven Marketing Expert & Automation Specialist',
+    title: 'AI-Driven Marketing & Automation Expert | Tauhidul Islam Tuhin',
     description:
-      'Scale your business with AI-Driven Marketing, Marketing Automation, Full-Funnel Paid Ads, and enterprise Server-Side Tracking.',
+      'Scale with AI-driven marketing, Meta & Google Ads, automation and server-side tracking. Get a free audit today.',
     images: ['/images/tuhin-portrait-office-dark.jpg']
   }
 };
