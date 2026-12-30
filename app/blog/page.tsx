@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 import { getAllPosts, formatDate } from '@/lib/blog';
-import BlogCover from '@/components/BlogCover';
+import BlogCategoryFilter from '@/components/BlogCategoryFilter';
 
 export const metadata: Metadata = {
   title: 'Blog — AI Marketing, Paid Ads & Automation Insights | Md. Tauhidul Islam Tuhin',
@@ -42,7 +42,6 @@ function coverGradient(category: string): string {
 
 export default function BlogPage() {
   const posts = getAllPosts();
-  const [featured, ...rest] = posts;
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'Blog',
@@ -91,48 +90,7 @@ export default function BlogPage() {
 
       <section className="px-6 pb-24">
         <div className="mx-auto max-w-6xl">
-          {featured && (
-            <a href={`/blog/${featured.slug}`} className="group block overflow-hidden rounded-3xl border border-white/10 bg-white/[0.03] transition hover:border-blue-500/40 hover:bg-white/[0.05]">
-              <div className="grid md:grid-cols-2">
-                <div className="relative min-h-64 overflow-hidden">
-                  <BlogCover category={featured.category} title={featured.title} cover={featured.cover} large eager />
-                </div>
-                <div className="p-8 md:p-10 flex flex-col justify-center">
-                  <span className="mb-3 inline-flex w-fit rounded-full bg-blue-500/15 px-3 py-1 text-xs font-bold uppercase tracking-widest text-blue-300">{featured.category} · {featured.readingMinutes} min read</span>
-                  <h2 className="text-2xl md:text-3xl font-extrabold text-white leading-tight group-hover:text-blue-300 transition-colors">{featured.title}</h2>
-                  <p className="mt-4 text-slate-400 leading-relaxed">{featured.description}</p>
-                  <span className="mt-6 inline-flex items-center gap-2 font-bold text-blue-400">
-                    Read the full guide
-                    <span className="transition-transform group-hover:translate-x-1">→</span>
-                  </span>
-                </div>
-              </div>
-            </a>
-          )}
-
-          {rest.length > 0 && (
-            <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {rest.map((post) => (
-                <a key={post.slug} href={`/blog/${post.slug}`} className="group flex flex-col overflow-hidden rounded-3xl border border-white/10 bg-white/[0.03] transition hover:-translate-y-1 hover:border-blue-500/40 hover:bg-white/[0.05]">
-                  <div className="relative h-40 overflow-hidden">
-                    <BlogCover category={post.category} title={post.title} cover={post.cover} />
-                  </div>
-                  <div className="flex flex-1 flex-col p-6">
-                    <span className="font-mono text-xs text-slate-500">{formatDate(post.date)} · {post.readingMinutes} min read</span>
-                    <h3 className="mt-3 text-lg font-extrabold text-white leading-snug group-hover:text-blue-300 transition-colors">{post.title}</h3>
-                    <p className="mt-3 flex-1 text-sm text-slate-400 leading-relaxed">{post.description}</p>
-                    <span className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-blue-400">
-                      Read article <span className="transition-transform group-hover:translate-x-1">→</span>
-                    </span>
-                  </div>
-                </a>
-              ))}
-            </div>
-          )}
-
-          {posts.length === 0 && (
-            <p className="text-center text-slate-400">First article is on its way — check back tomorrow.</p>
-          )}
+          <BlogCategoryFilter posts={posts.map((p) => ({ slug: p.slug, title: p.title, description: p.description, category: p.category, dateLabel: formatDate(p.date), readingMinutes: p.readingMinutes, cover: p.cover }))} />
         </div>
       </section>
       <Footer />
