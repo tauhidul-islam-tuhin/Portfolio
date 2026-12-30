@@ -6,7 +6,7 @@ updated: 2026-12-21
 date: 2026-12-17
 keywords: AI marketing workflows, AI for Meta Ads, AI for Google Ads, marketing automation, AI ads operations
 cover: /images/blog/how-ai-makes-marketing-smoother.webp
-category: AI Marketing
+category: AI
 ---
 
 Most marketing teams do not have a creativity problem. They have a friction problem. The campaign idea is ready, but the copy needs five versions. The ad account is performing, but nobody noticed the one ad set quietly eating the budget. The client wants an update, and someone spends forty minutes turning screenshots and spreadsheets into a message that should have taken five.
