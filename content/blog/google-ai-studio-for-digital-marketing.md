@@ -6,7 +6,7 @@ date: 2026-12-30
 updated: 2026-12-30
 keywords: Google AI Studio for digital marketing, Gemini for marketing, Google AI Studio prompts, AI ad copy, free AI tools for marketers
 cover: /images/blog/google-ai-studio-for-digital-marketing.webp
-category: AI Marketing
+category: AI
 ---
 
 **Google AI Studio for digital marketing** is one of the most underrated free tools a marketer can open today. It is Google's own playground for Gemini models, where you can test prompts, compare model settings, save reusable prompt templates and work with text, images, audio and video in one place — without paying for another AI subscription first. This guide shows how to use it for real marketing work: ad copy, content planning, research, campaign analysis and client communication.
