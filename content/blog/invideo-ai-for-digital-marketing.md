@@ -6,7 +6,7 @@ date: 2026-12-27
 updated: 2026-12-27
 keywords: InVideo AI for digital marketing, how to use InVideo AI, AI video maker for marketing, text to video ads, AI Reels maker
 cover: /images/blog/invideo-ai-for-digital-marketing.webp
-category: AI Marketing
+category: AI
 ---
 
 **InVideo AI for digital marketing** turns one clear idea into a publish-ready video: it drafts the script, picks visuals, adds voiceover, music and captions, then lets you edit by typing commands. Marketers use it to test more hooks, post Reels and TikToks consistently, and produce video ad variations without a camera or editor.
