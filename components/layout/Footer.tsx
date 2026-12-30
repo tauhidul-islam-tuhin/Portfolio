@@ -10,7 +10,7 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-5 gap-8 mb-8">
           <div className="md:col-span-2">
             <a href="/" aria-label="Tauhid.M home" className="flex items-center mb-4">
-              <img src="/images/tauhid-m-logo.webp" alt="Tauhid.M logo" width={640} height={411} loading="lazy" className="h-14 w-auto rounded-lg" />
+              <img src="/images/tauhid-m-logo-transparent.png" alt="Tauhid.M logo" width={640} height={411} loading="lazy" className="h-14 w-auto" />
             </a>
             <p className="text-muted-foreground text-sm max-w-sm">
               High-converting Google & Meta Ads strategies for international businesses. 
