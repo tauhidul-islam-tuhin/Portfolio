@@ -28,3 +28,5 @@ Google Ads, Automation, Tracking & Analytics, SEO, Marketing.
 | 2026-12-31 | how-to-earn-money-on-gumroad | Make Money stream (13:00 slot, 5-post day); primary keyword "how to earn money on gumroad": one problem/product, smallest useful version, product page, pricing/fees, launch to warm audience, 30-day plan (1200-1500 words) |
 
 | 2026-12-31 | content-marketing-for-small-business | Marketing stream (18:00 slot, 5-post day); primary keyword "content marketing for small business": buyer-question topics, weekly rhythm, repurpose 4 ways, measure enquiries, 30-day plan (1200-1500 words) |
+
+| 2026-12-31 | notion-ai-for-digital-marketing | AI stream (20:30 slot, 5-post day); primary keyword "notion ai for digital marketing": four-page workspace, campaign briefs, faster drafts, research summaries, weekly routine, mistakes (1200-1500 words) |
