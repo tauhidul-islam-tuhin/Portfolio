@@ -26,7 +26,6 @@ Google Ads, Automation, Tracking & Analytics, SEO, Marketing.
 | 2026-12-31 | meta-ads-for-small-business-guide | Meta Ads stream (09:00 slot, 5-post day); primary keyword "meta ads for small business": account setup, one goal, Pixel/CAPI tracking, simple campaign structure, audience, creative angles, test budget, 14-day plan (1200-1500 words) |
 | 2026-12-31 | healthy-habits-for-desk-workers | Health stream (11:00 slot, 5-post day); primary keyword "healthy habits for desk workers": desk setup, movement breaks, eye rest, water/food, sleep, daily routine, mistakes (1200-1500 words) |
 | 2026-12-31 | how-to-earn-money-on-gumroad | Make Money stream (13:00 slot, 5-post day); primary keyword "how to earn money on gumroad": one problem/product, smallest useful version, product page, pricing/fees, launch to warm audience, 30-day plan (1200-1500 words) |
-
 | 2026-12-31 | content-marketing-for-small-business | Marketing stream (18:00 slot, 5-post day); primary keyword "content marketing for small business": buyer-question topics, weekly rhythm, repurpose 4 ways, measure enquiries, 30-day plan (1200-1500 words) |
-
 | 2026-12-31 | notion-ai-for-digital-marketing | AI stream (20:30 slot, 5-post day); primary keyword "notion ai for digital marketing": four-page workspace, campaign briefs, faster drafts, research summaries, weekly routine, mistakes (1200-1500 words) |
+| 2027-01-01 | google-ads-keyword-match-types-guide | Google Ads stream (09:00 slot, 5-post day); primary keyword "google ads keyword match types": broad/phrase/exact explained, starting structure, negative keywords, search terms routine, 30-day plan (1200-1500 words) |
