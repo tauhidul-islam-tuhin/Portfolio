@@ -36,3 +36,4 @@ Google Ads, Automation, Tracking & Analytics, SEO, Marketing.
 | 2027-01-02 | social-media-marketing-for-small-business | Marketing stream (09:00 slot, 5-post day); primary keyword "social media marketing for small business": pick two platforms, profile setup, content pillars, weekly rhythm, hooks/captions, enquiries via CTA/DM/WhatsApp, metrics, 30-day plan (1200-1500 words) |
 
 | 2027-01-02 | how-to-sleep-better-at-night | Health stream (11:00 slot, 5-post day); primary keyword "how to sleep better at night": fixed wake time, morning daylight, caffeine cut-off, one-hour wind-down, cool dark quiet room, night waking, 7-night plan (1200-1500 words) |
+| 2027-01-02 | how-to-earn-money-on-shopify | Make Money stream (13:00 slot, 5-post day); primary keyword "how to earn money on shopify": one product/one buyer, full cost math, trust pages, payments test, first traffic, weekly improvement loop, 30-day plan (1200-1500 words) |
