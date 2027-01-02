@@ -37,3 +37,5 @@ Google Ads, Automation, Tracking & Analytics, SEO, Marketing.
 
 | 2027-01-02 | how-to-sleep-better-at-night | Health stream (11:00 slot, 5-post day); primary keyword "how to sleep better at night": fixed wake time, morning daylight, caffeine cut-off, one-hour wind-down, cool dark quiet room, night waking, 7-night plan (1200-1500 words) |
 | 2027-01-02 | how-to-earn-money-on-shopify | Make Money stream (13:00 slot, 5-post day); primary keyword "how to earn money on shopify": one product/one buyer, full cost math, trust pages, payments test, first traffic, weekly improvement loop, 30-day plan (1200-1500 words) |
+
+| 2027-01-02 | how-to-scale-meta-ads | Meta Ads stream (18:00 slot, 5-post day); primary keyword "how to scale meta ads": prove tracking/repeatable results, small budget steps, horizontal angles, creative fatigue, separate retargeting, 14-day plan (1200-1500 words) |
